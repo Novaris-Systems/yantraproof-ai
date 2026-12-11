@@ -1,0 +1,82 @@
+{
+  "_comment": "Held-out retrieval questions, written and committed AFTER the general retrieval fixes (metadata chunks removed, light stemming, MMR) and BEFORE they were ever run. They check whether those fixes generalise beyond the 10 M1 questions. Same scoring rules as m1_retrieval_questions.json. Not part of the M1 done-when.",
+  "questions": [
+    {
+      "id": "H01",
+      "question": "Press 2 HMI shows 230 bar but the gauge shows 250 bar. Which one do I trust?",
+      "expected": [
+        {"doc": "hp02-press-manual", "heading_contains": "3.2 Pressure settings"},
+        {"work_orders": {"assets": ["HP-02"], "any_of": ["transducer", "HMI"]}}
+      ]
+    },
+    {
+      "id": "H02",
+      "question": "At what oil temperature does Press 2 trip?",
+      "expected": [
+        {"doc": "hp02-press-manual", "heading_contains": "3.3 Oil temperature limits"}
+      ]
+    },
+    {
+      "id": "H03",
+      "question": "The compressor restarted by itself while I was working on it. What does the LOTO SOP say for AC-01?",
+      "expected": [
+        {"doc": "sop-001-lockout-tagout", "heading_contains": "5.4 Air compressor AC-01"}
+      ]
+    },
+    {
+      "id": "H04",
+      "question": "How often should the compressor oil separator element be changed?",
+      "expected": [
+        {"doc": "ac01-compressor-manual", "heading_contains": "3. Service Intervals"},
+        {"doc": "sop-004-preventive-maintenance", "heading_contains": "5. Air Compressor AC-01"}
+      ]
+    },
+    {
+      "id": "H05",
+      "question": "Line A lathe turret won't clamp after indexing",
+      "expected": [
+        {"doc": "cnc-turning-centres-manual", "heading_contains": "A-310"},
+        {"work_orders": {"assets": ["CNC-A1", "CNC-A2"], "any_of": ["A-310", "turret"]}}
+      ]
+    },
+    {
+      "id": "H06",
+      "question": "Servo overheat alarm on the VMC in summer afternoons. Has this happened before?",
+      "expected": [
+        {"work_orders": {"assets": ["VMC-B1", "VMC-B2"], "any_of": ["B-420", "servo overheat"]}}
+      ]
+    },
+    {
+      "id": "H07",
+      "question": "Who approves deferring a preventive maintenance task a second time?",
+      "expected": [
+        {"doc": "sop-004-preventive-maintenance", "heading_contains": "6. Missed or Deferred PM"}
+      ]
+    },
+    {
+      "id": "H08",
+      "question": "Coolant smells sour on the lathe and the parts are rusting",
+      "expected": [
+        {"doc": "cnc-turning-centres-manual", "heading_contains": "4. Coolant Care"},
+        {"work_orders": {"assets": ["CNC-A1", "CNC-A2"], "any_of": ["coolant smell", "sour", "rust"]}}
+      ]
+    },
+    {
+      "id": "H09",
+      "question": "Is it OK to bypass the light curtain to finish this shift's blanks?",
+      "expected": [
+        {"doc": "hp02-press-manual", "heading_contains": "4. Safety Devices"},
+        {"doc": "sop-002-breakdown-work-orders-restart", "heading_contains": "6. Safety-Relevant Settings"},
+        {"doc": "hp02-press-troubleshooting", "heading_contains": "7. Press Will Not Cycle"}
+      ]
+    },
+    {
+      "id": "H10",
+      "question": "Water in the air lines and the receiver drain keeps blowing",
+      "expected": [
+        {"doc": "ac01-compressor-manual", "heading_contains": "4.2 Low plant air pressure"},
+        {"work_orders": {"assets": ["AC-01"], "any_of": ["drain"]}}
+      ]
+    }
+  ]
+}

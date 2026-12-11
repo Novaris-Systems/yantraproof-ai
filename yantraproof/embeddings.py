@@ -4,7 +4,8 @@ Two implementations share one interface so the store and retriever do not
 care which is in use:
 
 * ``TfidfEmbedder`` — local, deterministic, no network. Fitted on the corpus
-  at ingest time and persisted next to the index. Good enough for a small
+  at ingest time and persisted next to the index. Unlike AeroProof's, it uses a
+  light stemmer (``maintenance_analyzer``) so plural and -ing/-ed forms match. Good enough for a small
   maintenance corpus and lets the demo run with no credentials at all.
 * ``VoyageEmbedder`` — dense embeddings via Voyage AI (Anthropic's
   recommended embedding partner; Anthropic itself does not offer an
@@ -16,6 +17,7 @@ from __future__ import annotations
 
 import os
 import pickle
+import re
 from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Sequence
@@ -49,6 +51,41 @@ def _normalise(matrix: np.ndarray) -> np.ndarray:
     return matrix / norms
 
 
+_TOKEN = re.compile(r"(?u)\b\w\w+\b")
+
+
+def _stem(word: str) -> str:
+    """Light, conservative suffix stripping so 'grades'/'grade', 'creeping'/'creeps'/'creep',
+    'approved'/'approve' meet in the index. Deliberately simple and deterministic; codes,
+    numbers and short words are left alone."""
+    if len(word) <= 4 or not word.isalpha():
+        return word
+    if word.endswith("ies") and len(word) > 5:
+        word = word[:-3] + "y"
+    elif word.endswith("s") and not word.endswith(("ss", "us", "is")):
+        word = word[:-1]
+    for suffix in ("ing", "ed"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+            word = word[: -len(suffix)]
+            if len(word) > 4 and word[-1] == word[-2] and word[-1] not in "lsz":
+                word = word[:-1]  # stopped -> stop, but keep 'drill', 'press'
+            break
+    if word.endswith("e") and len(word) > 4:
+        word = word[:-1]
+    return word
+
+
+def maintenance_analyzer(text: str) -> list[str]:
+    """Lower-case, tokenise, drop English stop words, stem; unigrams + bigrams.
+
+    Module-level so the fitted vectorizer can be pickled next to the index.
+    """
+    from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
+    tokens = [_stem(t) for t in _TOKEN.findall(text.lower()) if t not in ENGLISH_STOP_WORDS]
+    return tokens + [f"{a} {b}" for a, b in zip(tokens, tokens[1:])]
+
+
 class TfidfEmbedder(Embedder):
     name = "tfidf"
 
@@ -56,11 +93,9 @@ class TfidfEmbedder(Embedder):
         from sklearn.feature_extraction.text import TfidfVectorizer
 
         self._vectorizer = TfidfVectorizer(
-            lowercase=True,
-            ngram_range=(1, 2),
+            analyzer=maintenance_analyzer,
             sublinear_tf=True,
             min_df=1,
-            stop_words="english",
         )
         self._fitted = False
 

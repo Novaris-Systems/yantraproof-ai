@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS documents (
     doc_id      TEXT PRIMARY KEY,
     source      TEXT NOT NULL,
     title       TEXT NOT NULL,
+    code        TEXT NOT NULL DEFAULT '',
     kind        TEXT NOT NULL,
     sha256      TEXT NOT NULL,
     n_chunks    INTEGER NOT NULL
@@ -62,6 +63,7 @@ class Chunk:
     doc_id: str
     source: str
     title: str
+    code: str
     kind: str
     ordinal: int
     heading: str
@@ -72,7 +74,8 @@ class Chunk:
         """Human-readable pointer a technician can open: file › section, or the work-order id."""
         if self.kind == "work_order":
             return f"Work order {self.heading}"
-        return f"{self.title} › {self.heading}"
+        prefix = f"{self.code} · " if self.code else ""
+        return f"{prefix}{self.title} › {self.heading}"
 
 
 @dataclass(frozen=True)
@@ -85,7 +88,7 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-_SELECT = """SELECT c.chunk_id, c.doc_id, d.source, d.title, d.kind, c.ordinal, c.heading, c.text"""
+_SELECT = """SELECT c.chunk_id, c.doc_id, d.source, d.title, d.code, d.kind, c.ordinal, c.heading, c.text"""
 
 
 class ChunkStore:
@@ -95,14 +98,19 @@ class ChunkStore:
         self._conn = sqlite3.connect(str(db_path))
         self._conn.execute("PRAGMA foreign_keys = ON")
         self._conn.executescript(SCHEMA)
+        cols = {r[1] for r in self._conn.execute("PRAGMA table_info(documents)").fetchall()}
+        self._stale_schema = not {"code", "kind"} <= cols
 
     # ---- lifecycle -------------------------------------------------------
     def close(self) -> None:
         self._conn.close()
 
     def reset(self) -> None:
-        self._conn.executescript("DELETE FROM chunks; DELETE FROM documents; DELETE FROM meta;")
+        """Drop and recreate all tables, so an index built by an older schema is replaced cleanly."""
+        self._conn.executescript("DROP TABLE IF EXISTS chunks; DROP TABLE IF EXISTS documents; DROP TABLE IF EXISTS meta;")
+        self._conn.executescript(SCHEMA)
         self._conn.commit()
+        self._stale_schema = False
 
     # ---- metadata --------------------------------------------------------
     def set_meta(self, key: str, value: str) -> None:
@@ -124,6 +132,7 @@ class ChunkStore:
         embeddings: np.ndarray,
         kind: str = "manual",
         chunk_keys: Sequence[str] | None = None,
+        code: str = "",
     ) -> int:
         """Insert a document and its chunks. ``chunks`` yields (ordinal, heading, text).
 
@@ -142,8 +151,8 @@ class ChunkStore:
                 raise ValueError("chunk_keys must be unique within a document")
         dim = int(embeddings.shape[1])
         self._conn.execute(
-            "INSERT OR REPLACE INTO documents(doc_id, source, title, kind, sha256, n_chunks) VALUES (?,?,?,?,?,?)",
-            (doc_id, source, title, kind, content_sha, len(chunk_list)),
+            "INSERT OR REPLACE INTO documents(doc_id, source, title, code, kind, sha256, n_chunks) VALUES (?,?,?,?,?,?,?)",
+            (doc_id, source, title, code, kind, content_sha, len(chunk_list)),
         )
         self._conn.execute("DELETE FROM chunks WHERE doc_id = ?", (doc_id,))
         rows = []
@@ -197,7 +206,12 @@ class ChunkStore:
         ).fetchone()
         return Chunk(*row) if row else None
 
+    def _check_schema(self) -> None:
+        if self._stale_schema:
+            raise RuntimeError(f"Index at {self.db_path} was built by an older version. Run: python -m yantraproof ingest")
+
     def _all_vectors(self, kinds: Sequence[str] | None = None) -> tuple[list[Chunk], np.ndarray]:
+        self._check_schema()
         sql = f"{_SELECT}, c.embedding, c.dim FROM chunks c JOIN documents d ON d.doc_id = c.doc_id"
         params: tuple = ()
         if kinds:
@@ -210,9 +224,9 @@ class ChunkStore:
         rows = self._conn.execute(sql, params).fetchall()
         if not rows:
             return [], np.zeros((0, 0), dtype=np.float32)
-        chunks = [Chunk(*r[:8]) for r in rows]
-        dim = int(rows[0][9])
-        matrix = np.vstack([np.frombuffer(r[8], dtype=np.float32).reshape(1, dim) for r in rows])
+        chunks = [Chunk(*r[:9]) for r in rows]
+        dim = int(rows[0][10])
+        matrix = np.vstack([np.frombuffer(r[9], dtype=np.float32).reshape(1, dim) for r in rows])
         return chunks, matrix
 
     def search(
@@ -221,8 +235,22 @@ class ChunkStore:
         top_k: int = 5,
         min_score: float = 0.0,
         kinds: Sequence[str] | None = None,
+        mmr_lambda: float = 1.0,
+        mmr_pool: int = 40,
     ) -> list[Hit]:
-        """Cosine similarity search, optionally restricted to some document kinds."""
+        """Cosine similarity search, optionally restricted to some document kinds.
+
+        ``mmr_lambda`` < 1 re-ranks the best ``mmr_pool`` candidates by maximal marginal
+        relevance: each next result is chosen for ``lambda * relevance - (1 - lambda) *
+        similarity to the results already chosen``. With 150 work orders, many of them
+        near-identical ("Press 2 losing pressure, oil warm" eight times), plain cosine
+        fills the list with copies; MMR keeps the best copy and makes room for the manual
+        section and for work orders with a *different* cause. ``Hit.score`` is always the
+        plain cosine relevance, so scores in an MMR-ordered list need not be descending.
+        ``mmr_lambda`` = 1.0 gives plain cosine ranking.
+        """
+        if not 0.0 <= mmr_lambda <= 1.0:
+            raise ValueError("mmr_lambda must be between 0 and 1")
         chunks, matrix = self._all_vectors(kinds)
         if not chunks:
             return []
@@ -232,5 +260,23 @@ class ChunkStore:
                 f"query dim {q.shape[0]} != index dim {matrix.shape[1]}; re-run ingest with the same embedder"
             )
         scores = matrix @ q
-        order = np.argsort(-scores, kind="stable")[:top_k]
-        return [Hit(chunks[i], float(scores[i])) for i in order if float(scores[i]) >= min_score]
+        order = [int(i) for i in np.argsort(-scores, kind="stable") if float(scores[i]) >= min_score]
+        if mmr_lambda >= 1.0 or len(order) <= 1:
+            return [Hit(chunks[i], float(scores[i])) for i in order[:top_k]]
+
+        pool = order[: max(mmr_pool, top_k)]
+        selected: list[int] = []
+        while pool and len(selected) < top_k:
+            if not selected:
+                best = pool[0]
+            else:
+                chosen = matrix[selected]
+                best, best_val = pool[0], -np.inf
+                for i in pool:
+                    redundancy = float(np.max(chosen @ matrix[i]))
+                    val = mmr_lambda * float(scores[i]) - (1.0 - mmr_lambda) * redundancy
+                    if val > best_val:
+                        best, best_val = i, val
+            selected.append(best)
+            pool.remove(best)
+        return [Hit(chunks[i], float(scores[i])) for i in selected]

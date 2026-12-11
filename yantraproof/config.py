@@ -54,6 +54,8 @@ class Settings:
     # Retrieval
     top_k: int = field(default_factory=lambda: int(_env("YANTRAPROOF_TOP_K", "5")))
     min_score: float = field(default_factory=lambda: float(_env("YANTRAPROOF_MIN_SCORE", "0.05")))
+    # Diversity re-ranking (maximal marginal relevance). 1.0 = plain cosine ranking.
+    mmr_lambda: float = field(default_factory=lambda: float(_env("YANTRAPROOF_MMR_LAMBDA", "0.7")))
 
 
 def get_settings() -> Settings:

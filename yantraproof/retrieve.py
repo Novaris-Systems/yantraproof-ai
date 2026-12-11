@@ -4,6 +4,10 @@ Two ways to search:
 
 * ``search`` — one ranked list across manuals, SOPs and work orders (or a
   subset via ``kinds``). This is what the M1 retrieval check scores.
+
+Both re-rank with maximal marginal relevance (``YANTRAPROOF_MMR_LAMBDA``,
+default 0.7) so near-duplicate work orders do not fill every place; see
+``ChunkStore.search``.
 * ``search_blended`` — the documents (manuals, SOPs, reference) and the
   repair history ranked separately and returned as two lists, so an answer
   always shows what the manual says *and* what was found last time, even when
@@ -64,6 +68,7 @@ class Retriever:
             top_k=top_k or self.settings.top_k,
             min_score=self.settings.min_score if min_score is None else min_score,
             kinds=kinds,
+            mmr_lambda=self.settings.mmr_lambda,
         )
 
     def search_blended(
@@ -72,8 +77,10 @@ class Retriever:
         vec = self._vec(query)
         floor = self.settings.min_score if min_score is None else min_score
         return BlendedHits(
-            documents=self.store.search(vec, top_k=k_documents, min_score=floor, kinds=DOCUMENT_KINDS),
-            work_orders=self.store.search(vec, top_k=k_work_orders, min_score=floor, kinds=HISTORY_KINDS),
+            documents=self.store.search(vec, top_k=k_documents, min_score=floor, kinds=DOCUMENT_KINDS,
+                                        mmr_lambda=self.settings.mmr_lambda),
+            work_orders=self.store.search(vec, top_k=k_work_orders, min_score=floor, kinds=HISTORY_KINDS,
+                                          mmr_lambda=self.settings.mmr_lambda),
         )
 
     def close(self) -> None:

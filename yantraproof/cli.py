@@ -89,10 +89,13 @@ def _cmd_ask(args: argparse.Namespace) -> int:
 def _cmd_m1_check(args: argparse.Namespace) -> int:
     from .m1_check import render_markdown, run, write_results
 
-    report = run(get_settings())
-    print(render_markdown(report))
+    heldout = bool(args.questions)
+    name = args.name or ("m1-heldout" if heldout else "m1-retrieval")
+    report = run(get_settings(), Path(args.questions) if args.questions else None, name=name)
+    text = render_markdown(report, title="M1 held-out retrieval check" if heldout else None, criterion=not heldout)
+    print(text)
     if not args.no_write:
-        md, js = write_results(report, Path(args.out) if args.out else None)
+        md, js = write_results(report, Path(args.out) if args.out else None, markdown=text)
         print(f"Written: {md}\n         {js}")
     return 0 if report.done or not args.strict else 4
 
@@ -121,7 +124,9 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("m1-check", help="run the M1 done-when check (10 questions, right source at rank 1-3)")
     p.add_argument("--out", default=None, help="results directory (default evals/results)")
     p.add_argument("--no-write", action="store_true")
-    p.add_argument("--strict", action="store_true", help="exit 4 unless all questions pass (used in CI)")
+    p.add_argument("--strict", action="store_true", help="exit 4 unless all questions pass")
+    p.add_argument("--questions", default=None, help="alternative question file (e.g. evals/m1_heldout_questions.json)")
+    p.add_argument("--name", default=None, help="results file stem (default m1-retrieval, or m1-heldout with --questions)")
     p.set_defaults(fn=_cmd_m1_check)
 
     args = parser.parse_args(argv)

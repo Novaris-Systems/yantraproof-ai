@@ -8,6 +8,9 @@ Two kinds of source go into one index:
   work order, never split, keyed by the work-order id so a citation reads
   ``work-orders#WO-25-0142``.
 
+Document metadata lines (``**Document ID:** KPC-SOP-001`` …) are taken out
+before chunking and the ID is stored with the document for citations.
+
 The document kind comes from the folder: ``manuals/`` → manual, ``sops/`` →
 sop, anything else under the knowledge base → reference.
 """
@@ -37,6 +40,30 @@ class IngestReport:
     work_orders: int
     embedder: str
     db_path: Path
+
+
+_META_LINE = re.compile(r"^\*\*([A-Za-z ]+):\*\*\s*(.+?)\s*$")
+
+
+def split_front_matter(markdown: str) -> tuple[dict[str, str], str]:
+    """Pull the ``**Key:** value`` lines between the H1 and the first ``##`` heading out of the text.
+
+    Those lines (Document ID, Version, Owner, Status) describe the document; indexed on their
+    own they formed short, title-heavy chunks that outranked real sections. The document ID is
+    kept and used in citations instead.
+    """
+    meta: dict[str, str] = {}
+    kept: list[str] = []
+    before_first_section = True
+    for line in markdown.splitlines():
+        if line.startswith("## "):
+            before_first_section = False
+        m = _META_LINE.match(line) if before_first_section else None
+        if m:
+            meta[m.group(1).strip().lower()] = m.group(2)
+        else:
+            kept.append(line)
+    return meta, "\n".join(kept) + ("\n" if markdown.endswith("\n") else "")
 
 
 def _title_of(markdown: str, fallback: str) -> str:
@@ -84,11 +111,12 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
         raise FileNotFoundError(f"No markdown documents found under {kb_dir}")
 
     # ---- markdown documents ----
-    docs: list[tuple[Path, str, str, list[tuple[int, str, str]]]] = []
+    docs: list[tuple[Path, str, str, str, list[tuple[int, str, str]]]] = []
     for path in files:
         text = path.read_text(encoding="utf-8")
-        triples = chunk_markdown(text, settings.chunk_chars, settings.chunk_overlap)
-        docs.append((path, text, _kind_of(path, kb_dir), triples))
+        meta, body = split_front_matter(text)
+        triples = chunk_markdown(body, settings.chunk_chars, settings.chunk_overlap)
+        docs.append((path, text, meta.get("document id", ""), _kind_of(path, kb_dir), triples))
 
     # ---- work orders ----
     work_orders = []
@@ -105,7 +133,7 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
     # ---- fit the embedder on everything that will be searched ----
     section_texts = [
         _embed_text_section(_title_of(text, path.stem), h, t)
-        for path, text, _, triples in docs
+        for path, text, _, _, triples in docs
         for _, h, t in triples
     ]
     wo_texts = [_embed_text_work_order(h, t) for _, h, t in wo_triples]
@@ -115,7 +143,7 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
     store = ChunkStore(settings.db_path)
     if reset:
         store.reset()
-    for path, text, kind, triples in docs:
+    for path, text, code, kind, triples in docs:
         if not triples:
             continue
         title = _title_of(text, path.stem)
@@ -128,6 +156,7 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
             chunks=triples,
             embeddings=vectors,
             kind=kind,
+            code=code,
         )
     if wo_triples:
         store.add_document(
