@@ -1,0 +1,83 @@
+{
+  "_comment": "M1 done-when check: each question must return a right source at rank 1-3 of a single ranked search across manuals, SOPs and work orders (top 5, default score floor). Questions and expected sources were fixed and committed before the first run. An expected entry matches either a manual/SOP section (doc id + case-insensitive heading substring) or a past work order (asset in list + any of the phrases in symptom or cause_found, case-insensitive). Probes N01-N02 are informational out-of-scope checks, not part of the M1 pass criterion.",
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "Press 2 losing pressure, oil warm. What are the likely causes?",
+      "expected": [
+        {"doc": "hp02-press-troubleshooting", "heading_contains": "Pressure Loss With Rising Oil Temperature"}
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "What is the main relief valve setting on Press 2, and who can approve changing it?",
+      "expected": [
+        {"doc": "hp02-press-manual", "heading_contains": "3.2 Pressure settings"},
+        {"doc": "sop-002-breakdown-work-orders-restart", "heading_contains": "6. Safety-Relevant Settings"}
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "How do I release stored energy on Press 2 before opening a hydraulic line?",
+      "expected": [
+        {"doc": "sop-001-lockout-tagout", "heading_contains": "5.1 Press 2"}
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "Has the compressor tripped on high discharge temperature before, and what fixed it?",
+      "expected": [
+        {"work_orders": {"assets": ["AC-01"], "any_of": ["discharge temp", "overheating", "high discharge"]}}
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "VMC-B1 alarm B-220 tool unclamp not confirmed. What should I check first?",
+      "expected": [
+        {"doc": "vmc-machining-centres-manual", "heading_contains": "B-220"}
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "CNC-A2 shows A-205 chuck pressure low and the spindle won't start",
+      "expected": [
+        {"doc": "cnc-turning-centres-manual", "heading_contains": "A-205"},
+        {"work_orders": {"assets": ["CNC-A1", "CNC-A2"], "any_of": ["A-205", "chuck pressure"]}}
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "Which oil grade goes in the Press 2 hydraulic tank, and how many litres?",
+      "expected": [
+        {"doc": "hp02-press-manual", "heading_contains": "2. Specifications"},
+        {"doc": "sop-003-hydraulic-oil-lubrication", "heading_contains": "2. Oil Grades"}
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "Can a technician restart the press after a repair, or who has to authorise it?",
+      "expected": [
+        {"doc": "sop-002-breakdown-work-orders-restart", "heading_contains": "7. Return to Service"}
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "Which spares are critical, and who must approve issuing one?",
+      "expected": [
+        {"doc": "sop-005-spares-and-stores", "heading_contains": "4. Critical Spares"}
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Ram creeping down on Press 2 when stopped at the top",
+      "expected": [
+        {"doc": "hp02-press-troubleshooting", "heading_contains": "5. Ram Drift"},
+        {"work_orders": {"assets": ["HP-02"], "any_of": ["ram drift", "ram creep", "ram sinking", "ram drifts", "ram drifting"]}}
+      ]
+    }
+  ],
+  "out_of_scope_probes": [
+    {"id": "N01", "question": "What is on the canteen menu on Friday?"},
+    {"id": "N02", "question": "What was Kaveri Precision Components' annual revenue last year?"}
+  ]
+}
