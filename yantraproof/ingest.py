@@ -1,0 +1,150 @@
+"""Ingest the controlled knowledge base and the work-order history into the SQLite index.
+
+Two kinds of source go into one index:
+
+* Markdown manual excerpts and SOPs under ``data/knowledge_base/`` — split on
+  headings, then into overlapping windows (as in AeroProof).
+* Past work orders from ``data/synthetic/work_orders.csv`` — one chunk per
+  work order, never split, keyed by the work-order id so a citation reads
+  ``work-orders#WO-25-0142``.
+
+The document kind comes from the folder: ``manuals/`` → manual, ``sops/`` →
+sop, anything else under the knowledge base → reference.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from .chunking import chunk_markdown
+from .config import REPO_ROOT, Settings, get_settings
+from .data import load_assets, load_work_orders
+from .embeddings import build_embedder
+from .glossary import expand
+from .store import ChunkStore, sha256_text
+
+WORK_ORDERS_DOC_ID = "work-orders"
+_KIND_BY_FOLDER = {"manuals": "manual", "sops": "sop"}
+
+
+@dataclass(frozen=True)
+class IngestReport:
+    documents: int
+    chunks: int
+    work_orders: int
+    embedder: str
+    db_path: Path
+
+
+def _title_of(markdown: str, fallback: str) -> str:
+    for line in markdown.splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return fallback
+
+
+def _doc_id(path: Path) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", path.stem.lower()).strip("-")
+
+
+def _kind_of(path: Path, kb_dir: Path) -> str:
+    parts = path.relative_to(kb_dir).parts
+    return _KIND_BY_FOLDER.get(parts[0], "reference") if len(parts) > 1 else "reference"
+
+
+def _display_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path)
+
+
+def embedder_path(settings: Settings) -> Path:
+    return settings.db_path.with_suffix(f".{settings.embedder}.embedder")
+
+
+def _embed_text_section(title: str, heading: str, body: str) -> str:
+    # Title + heading give section context ("Ram Drift") even when the body only uses
+    # codes; glossary expansion bridges codes and plain words. Stored text is untouched.
+    return expand(f"{title}. {heading}.\n{body}")
+
+
+def _embed_text_work_order(heading: str, body: str) -> str:
+    return expand(f"Past work order {heading}. Repair history.\n{body}")
+
+
+def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport:
+    settings = settings or get_settings()
+    kb_dir = settings.knowledge_base_dir
+    files = sorted(p for p in kb_dir.rglob("*.md") if p.is_file())
+    if not files:
+        raise FileNotFoundError(f"No markdown documents found under {kb_dir}")
+
+    # ---- markdown documents ----
+    docs: list[tuple[Path, str, str, list[tuple[int, str, str]]]] = []
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        triples = chunk_markdown(text, settings.chunk_chars, settings.chunk_overlap)
+        docs.append((path, text, _kind_of(path, kb_dir), triples))
+
+    # ---- work orders ----
+    work_orders = []
+    assets = {}
+    if settings.work_orders_path.exists():
+        work_orders = load_work_orders(settings.work_orders_path)
+        assets_path = settings.work_orders_path.parent / "assets.csv"
+        assets = load_assets(assets_path) if assets_path.exists() else {}
+    ids = [wo.id for wo in work_orders]
+    if len(set(ids)) != len(ids):
+        raise ValueError("duplicate work-order ids in work_orders.csv")
+    wo_triples = [(i, wo.heading, wo.render(assets.get(wo.asset))) for i, wo in enumerate(work_orders)]
+
+    # ---- fit the embedder on everything that will be searched ----
+    section_texts = [
+        _embed_text_section(_title_of(text, path.stem), h, t)
+        for path, text, _, triples in docs
+        for _, h, t in triples
+    ]
+    wo_texts = [_embed_text_work_order(h, t) for _, h, t in wo_triples]
+    embedder = build_embedder(settings.embedder, settings.voyage_model)
+    embedder.fit(section_texts + wo_texts)
+
+    store = ChunkStore(settings.db_path)
+    if reset:
+        store.reset()
+    for path, text, kind, triples in docs:
+        if not triples:
+            continue
+        title = _title_of(text, path.stem)
+        vectors = embedder.embed([_embed_text_section(title, h, t) for _, h, t in triples])
+        store.add_document(
+            doc_id=_doc_id(path),
+            source=str(path.relative_to(kb_dir)),
+            title=title,
+            content_sha=sha256_text(text),
+            chunks=triples,
+            embeddings=vectors,
+            kind=kind,
+        )
+    if wo_triples:
+        store.add_document(
+            doc_id=WORK_ORDERS_DOC_ID,
+            source=_display_path(settings.work_orders_path),
+            title="Past work orders",
+            content_sha=sha256_text(settings.work_orders_path.read_text(encoding="utf-8")),
+            chunks=wo_triples,
+            embeddings=embedder.embed(wo_texts),
+            kind="work_order",
+            chunk_keys=ids,
+        )
+
+    embedder.save(embedder_path(settings))
+    store.set_meta("embedder", settings.embedder)
+    store.set_meta("chunking", json.dumps({"chars": settings.chunk_chars, "overlap": settings.chunk_overlap}))
+    store.set_meta("work_orders", str(len(work_orders)))
+    n_docs, n_chunks = store.count()
+    store.close()
+    return IngestReport(n_docs, n_chunks, len(work_orders), settings.embedder, settings.db_path)
