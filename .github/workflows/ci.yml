@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test-and-check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit, data-integrity and retrieval tests (offline)
+        run: python -m pytest -q
+      - name: Build index and run the M1 retrieval checks (offline)
+        # Not --strict yet: the M1 done-when is not met (see evals/results/m1-retrieval.md).
+        # tests/test_m1_check.py already fails CI if the committed results drift from the code.
+        run: |
+          python -m yantraproof ingest
+          python -m yantraproof m1-check --out ci-results
+          python -m yantraproof m1-check --questions evals/m1_heldout_questions.json --out ci-results
+      - name: Upload check results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m1-results-py${{ matrix.python-version }}
+          path: ci-results/
