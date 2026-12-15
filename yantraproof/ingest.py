@@ -3,7 +3,8 @@
 Two kinds of source go into one index:
 
 * Markdown manual excerpts and SOPs under ``data/knowledge_base/`` — split on
-  headings, then into overlapping windows (as in AeroProof).
+  headings, then into overlapping windows (as in AeroProof); every table row is
+  also indexed on its own (``tables.py``).
 * Past work orders from ``data/synthetic/work_orders.csv`` — one chunk per
   work order, never split, keyed by the work-order id so a citation reads
   ``work-orders#WO-25-0142``.
@@ -28,8 +29,10 @@ from .data import load_assets, load_work_orders
 from .embeddings import build_embedder
 from .glossary import expand
 from .store import ChunkStore, sha256_text
+from .tables import table_row_chunks
 
 WORK_ORDERS_DOC_ID = "work-orders"
+_TABLE_ROW = " › table row: "
 _KIND_BY_FOLDER = {"manuals": "manual", "sops": "sop"}
 
 
@@ -103,6 +106,14 @@ def _embed_text_work_order(heading: str, body: str) -> str:
     return expand(f"Past work order {heading}. Repair history.\n{body}")
 
 
+def _embed_head_section(title: str, heading: str) -> str:
+    return expand(f"{title}. {heading}.")
+
+
+def _embed_head_work_order(heading: str) -> str:
+    return expand(f"Past work order {heading}.")
+
+
 def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport:
     settings = settings or get_settings()
     kb_dir = settings.knowledge_base_dir
@@ -116,7 +127,19 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
         text = path.read_text(encoding="utf-8")
         meta, body = split_front_matter(text)
         triples = chunk_markdown(body, settings.chunk_chars, settings.chunk_overlap)
+        # each table row also becomes its own chunk (see tables.py)
+        if settings.table_rows:
+            triples += [(len(triples) + i, h, t) for i, (h, t) in enumerate(table_row_chunks(body))]
         docs.append((path, text, meta.get("document id", ""), _kind_of(path, kb_dir), triples))
+
+    def section_text(title: str, heading: str, body: str) -> str:
+        # A table row is 5-15 words. With the document title or a section heading such as
+        # "2. Press 2 (HP-02)" in front (plus their glossary aliases), the context became most
+        # of the vector. A row's text field is the row alone; its title and heading are in the
+        # heading field.
+        if _TABLE_ROW in heading:
+            return expand(body)
+        return _embed_text_section(title, heading, body)
 
     # ---- work orders ----
     work_orders = []
@@ -132,7 +155,7 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
 
     # ---- fit the embedder on everything that will be searched ----
     section_texts = [
-        _embed_text_section(_title_of(text, path.stem), h, t)
+        section_text(_title_of(text, path.stem), h, t)
         for path, text, _, _, triples in docs
         for _, h, t in triples
     ]
@@ -147,7 +170,8 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
         if not triples:
             continue
         title = _title_of(text, path.stem)
-        vectors = embedder.embed([_embed_text_section(title, h, t) for _, h, t in triples])
+        vectors = embedder.embed([section_text(title, h, t) for _, h, t in triples])
+        heads = embedder.embed([_embed_head_section(title, h) for _, h, _ in triples])
         store.add_document(
             doc_id=_doc_id(path),
             source=str(path.relative_to(kb_dir)),
@@ -157,6 +181,7 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
             embeddings=vectors,
             kind=kind,
             code=code,
+            head_embeddings=heads,
         )
     if wo_triples:
         store.add_document(
@@ -168,12 +193,14 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
             embeddings=embedder.embed(wo_texts),
             kind="work_order",
             chunk_keys=ids,
+            head_embeddings=embedder.embed([_embed_head_work_order(h) for _, h, _ in wo_triples]),
         )
 
     embedder.save(embedder_path(settings))
     store.set_meta("embedder", settings.embedder)
     store.set_meta("chunking", json.dumps({"chars": settings.chunk_chars, "overlap": settings.chunk_overlap}))
     store.set_meta("work_orders", str(len(work_orders)))
+    store.set_meta("table_rows", "1" if settings.table_rows else "0")
     n_docs, n_chunks = store.count()
     store.close()
     return IngestReport(n_docs, n_chunks, len(work_orders), settings.embedder, settings.db_path)

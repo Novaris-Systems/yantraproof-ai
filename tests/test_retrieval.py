@@ -30,6 +30,8 @@ def settings(tmp_path_factory: pytest.TempPathFactory) -> Settings:
         top_k=5,
         min_score=0.05,
         mmr_lambda=0.7,
+        heading_weight=0.3,
+        table_rows=False,
     )
     report = ingest(s)
     assert report.work_orders == 150

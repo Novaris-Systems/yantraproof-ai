@@ -5,7 +5,8 @@ Two ways to search:
 * ``search`` — one ranked list across manuals, SOPs and work orders (or a
   subset via ``kinds``). This is what the M1 retrieval check scores.
 
-Both re-rank with maximal marginal relevance (``YANTRAPROOF_MMR_LAMBDA``,
+Relevance blends the chunk text with its title and section heading
+(``YANTRAPROOF_HEADING_WEIGHT``, default 0.3). Both re-rank with maximal marginal relevance (``YANTRAPROOF_MMR_LAMBDA``,
 default 0.7) so near-duplicate work orders do not fill every place; see
 ``ChunkStore.search``.
 * ``search_blended`` — the documents (manuals, SOPs, reference) and the
@@ -69,6 +70,7 @@ class Retriever:
             min_score=self.settings.min_score if min_score is None else min_score,
             kinds=kinds,
             mmr_lambda=self.settings.mmr_lambda,
+            heading_weight=self.settings.heading_weight,
         )
 
     def search_blended(
@@ -78,9 +80,11 @@ class Retriever:
         floor = self.settings.min_score if min_score is None else min_score
         return BlendedHits(
             documents=self.store.search(vec, top_k=k_documents, min_score=floor, kinds=DOCUMENT_KINDS,
-                                        mmr_lambda=self.settings.mmr_lambda),
+                                        mmr_lambda=self.settings.mmr_lambda,
+                                        heading_weight=self.settings.heading_weight),
             work_orders=self.store.search(vec, top_k=k_work_orders, min_score=floor, kinds=HISTORY_KINDS,
-                                          mmr_lambda=self.settings.mmr_lambda),
+                                          mmr_lambda=self.settings.mmr_lambda,
+                                          heading_weight=self.settings.heading_weight),
         )
 
     def close(self) -> None:

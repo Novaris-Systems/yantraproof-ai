@@ -1,14 +1,14 @@
 {
   "name": "m1-heldout",
-  "generated_at": "2026-12-11T20:37:25+00:00",
+  "generated_at": "2026-12-15T19:15:21+00:00",
   "embedder": "tfidf",
-  "passed": 9,
+  "passed": 10,
   "total": 10,
   "metrics": {
     "hit@1": 0.6,
-    "hit@3": 0.9,
+    "hit@3": 1.0,
     "hit@5": 1.0,
-    "mrr": 0.758,
+    "mrr": 0.767,
     "out_of_scope_rejected": "0/0",
     "in_ask_view": "10/10"
   },
@@ -23,29 +23,29 @@
       "top": [
         {
           "rank": 1,
-          "chunk_id": "work-orders#WO-24-0229",
-          "citation": "Work order WO-24-0229 · HP-02 · 2024-11-04",
-          "score": 0.392
+          "chunk_id": "hp02-press-manual#003",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 3. Hydraulic System › 3.2 Pressure settings",
+          "score": 0.404
         },
         {
           "rank": 2,
-          "chunk_id": "hp02-press-manual#003",
-          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 3. Hydraulic System › 3.2 Pressure settings",
-          "score": 0.358
+          "chunk_id": "work-orders#WO-24-0229",
+          "citation": "Work order WO-24-0229 · HP-02 · 2024-11-04",
+          "score": 0.39
         },
         {
           "rank": 3,
           "chunk_id": "hp02-press-manual#006",
           "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 5. Routine Checks by the Operator",
-          "score": 0.329
+          "score": 0.379
         }
       ]
     },
     {
       "id": "H02",
       "question": "At what oil temperature does Press 2 trip?",
-      "passed": false,
-      "rank": 4,
+      "passed": true,
+      "rank": 2,
       "expected": "hp02-press-manual › “3.3 Oil temperature limits”",
       "in_ask_view": true,
       "top": [
@@ -53,19 +53,19 @@
           "rank": 1,
           "chunk_id": "hp02-press-manual#006",
           "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 5. Routine Checks by the Operator",
-          "score": 0.466
+          "score": 0.531
         },
         {
           "rank": 2,
-          "chunk_id": "work-orders#WO-24-0141",
-          "citation": "Work order WO-24-0141 · HP-02 · 2024-07-02",
-          "score": 0.446
+          "chunk_id": "hp02-press-manual#004",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 3. Hydraulic System › 3.3 Oil temperature limits",
+          "score": 0.504
         },
         {
           "rank": 3,
-          "chunk_id": "work-orders#WO-25-0062",
-          "citation": "Work order WO-25-0062 · HP-02 · 2025-03-15",
-          "score": 0.412
+          "chunk_id": "hp02-press-troubleshooting#007",
+          "citation": "KPC-MAN-HP02-T · Press 2 (HP-02) — Troubleshooting Guide › 7. Press Will Not Cycle",
+          "score": 0.479
         }
       ]
     },
@@ -81,19 +81,19 @@
           "rank": 1,
           "chunk_id": "sop-001-lockout-tagout#008",
           "citation": "KPC-SOP-001 · Lockout–Tagout (LOTO) and Energy Isolation › 5. Asset Energy Sources and Isolation Points › 5.4 Air compressor AC-01",
-          "score": 0.546
+          "score": 0.604
         },
         {
           "rank": 2,
           "chunk_id": "ac01-compressor-manual#000",
           "citation": "KPC-MAN-AC01 · Air Compressor AC-01 — Rotary Screw Compressor: Equipment Manual Excerpt › 1. Scope",
-          "score": 0.5
+          "score": 0.529
         },
         {
           "rank": 3,
-          "chunk_id": "sop-001-lockout-tagout#002",
-          "citation": "KPC-SOP-001 · Lockout–Tagout (LOTO) and Energy Isolation › 3. General Rules",
-          "score": 0.436
+          "chunk_id": "sop-004-preventive-maintenance#004",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 5. Air Compressor AC-01",
+          "score": 0.377
         }
       ]
     },
@@ -109,19 +109,19 @@
           "rank": 1,
           "chunk_id": "ac01-compressor-manual#005",
           "citation": "KPC-MAN-AC01 · Air Compressor AC-01 — Rotary Screw Compressor: Equipment Manual Excerpt › 4. Fault-Finding › 4.3 Oil carry-over into the air lines",
-          "score": 0.444
+          "score": 0.468
         },
         {
           "rank": 2,
           "chunk_id": "sop-004-preventive-maintenance#004",
           "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 5. Air Compressor AC-01",
-          "score": 0.377
+          "score": 0.444
         },
         {
           "rank": 3,
           "chunk_id": "ac01-compressor-manual#002",
           "citation": "KPC-MAN-AC01 · Air Compressor AC-01 — Rotary Screw Compressor: Equipment Manual Excerpt › 3. Service Intervals",
-          "score": 0.406
+          "score": 0.457
         }
       ]
     },
@@ -135,21 +135,21 @@
       "top": [
         {
           "rank": 1,
-          "chunk_id": "work-orders#WO-26-0021",
-          "citation": "Work order WO-26-0021 · CNC-A1 · 2026-01-21",
-          "score": 0.436
+          "chunk_id": "cnc-turning-centres-manual#004",
+          "citation": "KPC-MAN-CNC · Line A CNC Turning Centres (CNC-A1, CNC-A2): Equipment Manual Excerpt › 3. Alarms and Fault-Finding › 3.3 A-310 Turret clamp not confirmed",
+          "score": 0.353
         },
         {
           "rank": 2,
-          "chunk_id": "work-orders#WO-25-0045",
-          "citation": "Work order WO-25-0045 · CNC-A2 · 2025-02-25",
-          "score": 0.369
+          "chunk_id": "work-orders#WO-24-0029",
+          "citation": "Work order WO-24-0029 · CNC-A1 · 2024-02-02",
+          "score": 0.296
         },
         {
           "rank": 3,
-          "chunk_id": "work-orders#WO-24-0050",
-          "citation": "Work order WO-24-0050 · CNC-A2 · 2024-02-07",
-          "score": 0.424
+          "chunk_id": "work-orders#WO-26-0201",
+          "citation": "Work order WO-26-0201 · CNC-A2 · 2026-09-19",
+          "score": 0.337
         }
       ]
     },
@@ -157,7 +157,7 @@
       "id": "H06",
       "question": "Servo overheat alarm on the VMC in summer afternoons. Has this happened before?",
       "passed": true,
-      "rank": 2,
+      "rank": 3,
       "expected": "work order on VMC-B1/VMC-B2 mentioning 'B-420' | 'servo overheat'",
       "in_ask_view": true,
       "top": [
@@ -165,19 +165,19 @@
           "rank": 1,
           "chunk_id": "vmc-machining-centres-manual#006",
           "citation": "KPC-MAN-VMC · Line B Vertical Machining Centres (VMC-B1, VMC-B2): Equipment Manual Excerpt › 3. Alarms and Fault-Finding › 3.5 B-420 Axis servo overheat",
-          "score": 0.422
+          "score": 0.462
         },
         {
           "rank": 2,
-          "chunk_id": "work-orders#WO-24-0108",
-          "citation": "Work order WO-24-0108 · VMC-B2 · 2024-04-25",
-          "score": 0.422
+          "chunk_id": "work-orders#WO-24-0260",
+          "citation": "Work order WO-24-0260 · VMC-B2 · 2024-11-20",
+          "score": 0.353
         },
         {
           "rank": 3,
-          "chunk_id": "work-orders#WO-25-0240",
-          "citation": "Work order WO-25-0240 · VMC-B1 · 2025-12-20",
-          "score": 0.333
+          "chunk_id": "work-orders#WO-24-0108",
+          "citation": "Work order WO-24-0108 · VMC-B2 · 2024-04-25",
+          "score": 0.411
         }
       ]
     },
@@ -193,19 +193,19 @@
           "rank": 1,
           "chunk_id": "sop-004-preventive-maintenance#005",
           "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 6. Missed or Deferred PM",
-          "score": 0.38
+          "score": 0.379
         },
         {
           "rank": 2,
-          "chunk_id": "sop-004-preventive-maintenance#004",
-          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 5. Air Compressor AC-01",
-          "score": 0.11
+          "chunk_id": "sop-004-preventive-maintenance#000",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 1. Scope",
+          "score": 0.181
         },
         {
           "rank": 3,
-          "chunk_id": "sop-004-preventive-maintenance#000",
-          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 1. Scope",
-          "score": 0.12
+          "chunk_id": "sop-004-preventive-maintenance#004",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 5. Air Compressor AC-01",
+          "score": 0.126
         }
       ]
     },
@@ -221,19 +221,19 @@
           "rank": 1,
           "chunk_id": "work-orders#WO-25-0013",
           "citation": "Work order WO-25-0013 · CNC-A1 · 2025-01-28",
-          "score": 0.523
+          "score": 0.387
         },
         {
           "rank": 2,
-          "chunk_id": "work-orders#WO-25-0089",
-          "citation": "Work order WO-25-0089 · CNC-A2 · 2025-03-28",
-          "score": 0.52
+          "chunk_id": "cnc-turning-centres-manual#007",
+          "citation": "KPC-MAN-CNC · Line A CNC Turning Centres (CNC-A1, CNC-A2): Equipment Manual Excerpt › 4. Coolant Care",
+          "score": 0.372
         },
         {
           "rank": 3,
-          "chunk_id": "cnc-turning-centres-manual#007",
-          "citation": "KPC-MAN-CNC · Line A CNC Turning Centres (CNC-A1, CNC-A2): Equipment Manual Excerpt › 4. Coolant Care",
-          "score": 0.345
+          "chunk_id": "sop-004-preventive-maintenance#002",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 3. Line A Turning Centres (CNC-A1, CNC-A2)",
+          "score": 0.279
         }
       ]
     },
@@ -249,19 +249,19 @@
           "rank": 1,
           "chunk_id": "work-orders#WO-24-0153",
           "citation": "Work order WO-24-0153 · HP-02 · 2024-07-10",
-          "score": 0.208
+          "score": 0.145
         },
         {
           "rank": 2,
           "chunk_id": "sop-005-spares-and-stores#004",
           "citation": "KPC-SOP-005 · Spares and Stores › 5. Substitutions",
-          "score": 0.138
+          "score": 0.097
         },
         {
           "rank": 3,
           "chunk_id": "hp02-press-manual#005",
           "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 4. Safety Devices",
-          "score": 0.153
+          "score": 0.107
         }
       ]
     },
@@ -277,23 +277,23 @@
           "rank": 1,
           "chunk_id": "work-orders#WO-24-0103",
           "citation": "Work order WO-24-0103 · AC-01 · 2024-04-18",
-          "score": 0.316
+          "score": 0.23
         },
         {
           "rank": 2,
-          "chunk_id": "work-orders#WO-25-0240",
-          "citation": "Work order WO-25-0240 · VMC-B1 · 2025-12-20",
-          "score": 0.059
+          "chunk_id": "ac01-compressor-manual#005",
+          "citation": "KPC-MAN-AC01 · Air Compressor AC-01 — Rotary Screw Compressor: Equipment Manual Excerpt › 4. Fault-Finding › 4.3 Oil carry-over into the air lines",
+          "score": 0.115
         },
         {
           "rank": 3,
-          "chunk_id": "ac01-compressor-manual#005",
-          "citation": "KPC-MAN-AC01 · Air Compressor AC-01 — Rotary Screw Compressor: Equipment Manual Excerpt › 4. Fault-Finding › 4.3 Oil carry-over into the air lines",
-          "score": 0.109
+          "chunk_id": "sop-004-preventive-maintenance#004",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 5. Air Compressor AC-01",
+          "score": 0.076
         }
       ]
     }
   ],
   "probes": [],
-  "done": false
+  "done": true
 }

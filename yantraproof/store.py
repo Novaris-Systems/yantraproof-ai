@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS chunks (
     heading     TEXT NOT NULL,
     text        TEXT NOT NULL,
     embedding   BLOB NOT NULL,
+    head_embedding BLOB,
     dim         INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS meta (
@@ -99,7 +100,8 @@ class ChunkStore:
         self._conn.execute("PRAGMA foreign_keys = ON")
         self._conn.executescript(SCHEMA)
         cols = {r[1] for r in self._conn.execute("PRAGMA table_info(documents)").fetchall()}
-        self._stale_schema = not {"code", "kind"} <= cols
+        ccols = {r[1] for r in self._conn.execute("PRAGMA table_info(chunks)").fetchall()}
+        self._stale_schema = not ({"code", "kind"} <= cols and "head_embedding" in ccols)
 
     # ---- lifecycle -------------------------------------------------------
     def close(self) -> None:
@@ -133,6 +135,7 @@ class ChunkStore:
         kind: str = "manual",
         chunk_keys: Sequence[str] | None = None,
         code: str = "",
+        head_embeddings: np.ndarray | None = None,
     ) -> int:
         """Insert a document and its chunks. ``chunks`` yields (ordinal, heading, text).
 
@@ -144,6 +147,8 @@ class ChunkStore:
         chunk_list = list(chunks)
         if len(chunk_list) != embeddings.shape[0]:
             raise ValueError("chunk/embedding count mismatch")
+        if head_embeddings is not None and head_embeddings.shape != embeddings.shape:
+            raise ValueError("head_embeddings must have the same shape as embeddings")
         if chunk_keys is not None:
             if len(chunk_keys) != len(chunk_list):
                 raise ValueError("chunk_keys must have one entry per chunk")
@@ -166,11 +171,13 @@ class ChunkStore:
                     heading,
                     text,
                     embeddings[i].astype(np.float32).tobytes(),
+                    None if head_embeddings is None else head_embeddings[i].astype(np.float32).tobytes(),
                     dim,
                 )
             )
         self._conn.executemany(
-            "INSERT INTO chunks(chunk_id, doc_id, ordinal, heading, text, embedding, dim) VALUES (?,?,?,?,?,?,?)",
+            "INSERT INTO chunks(chunk_id, doc_id, ordinal, heading, text, embedding, head_embedding, dim)"
+            " VALUES (?,?,?,?,?,?,?,?)",
             rows,
         )
         self._conn.commit()
@@ -210,9 +217,12 @@ class ChunkStore:
         if self._stale_schema:
             raise RuntimeError(f"Index at {self.db_path} was built by an older version. Run: python -m yantraproof ingest")
 
-    def _all_vectors(self, kinds: Sequence[str] | None = None) -> tuple[list[Chunk], np.ndarray]:
+    def _all_vectors(
+        self, kinds: Sequence[str] | None = None
+    ) -> tuple[list[Chunk], np.ndarray, np.ndarray | None]:
+        """Chunks, their text vectors and their heading vectors (None if the index has none)."""
         self._check_schema()
-        sql = f"{_SELECT}, c.embedding, c.dim FROM chunks c JOIN documents d ON d.doc_id = c.doc_id"
+        sql = f"{_SELECT}, c.embedding, c.dim, c.head_embedding FROM chunks c JOIN documents d ON d.doc_id = c.doc_id"
         params: tuple = ()
         if kinds:
             unknown = set(kinds) - set(KINDS)
@@ -223,11 +233,15 @@ class ChunkStore:
         sql += " ORDER BY c.doc_id, c.ordinal"
         rows = self._conn.execute(sql, params).fetchall()
         if not rows:
-            return [], np.zeros((0, 0), dtype=np.float32)
+            return [], np.zeros((0, 0), dtype=np.float32), None
         chunks = [Chunk(*r[:9]) for r in rows]
         dim = int(rows[0][10])
         matrix = np.vstack([np.frombuffer(r[9], dtype=np.float32).reshape(1, dim) for r in rows])
-        return chunks, matrix
+        if all(r[11] is not None for r in rows):
+            heads = np.vstack([np.frombuffer(r[11], dtype=np.float32).reshape(1, dim) for r in rows])
+        else:
+            heads = None
+        return chunks, matrix, heads
 
     def search(
         self,
@@ -237,6 +251,7 @@ class ChunkStore:
         kinds: Sequence[str] | None = None,
         mmr_lambda: float = 1.0,
         mmr_pool: int = 40,
+        heading_weight: float = 0.0,
     ) -> list[Hit]:
         """Cosine similarity search, optionally restricted to some document kinds.
 
@@ -246,12 +261,22 @@ class ChunkStore:
         near-identical ("Press 2 losing pressure, oil warm" eight times), plain cosine
         fills the list with copies; MMR keeps the best copy and makes room for the manual
         section and for work orders with a *different* cause. ``Hit.score`` is always the
-        plain cosine relevance, so scores in an MMR-ordered list need not be descending.
+        relevance below (before the MMR penalty), so scores in an MMR-ordered list need
+        not be descending.
         ``mmr_lambda`` = 1.0 gives plain cosine ranking.
+
+        ``heading_weight`` (w) blends in a second field: relevance =
+        (1 − w) · cos(query, chunk text) + w · cos(query, document title + section heading).
+        A section *about* the query topic ("4. Critical Spares") then beats a section that
+        only mentions it in passing. Work orders have no section heading; their heading
+        field is the work-order id, asset and date, so they gain on asset names only.
+        Redundancy for MMR is always measured on the text vectors.
         """
         if not 0.0 <= mmr_lambda <= 1.0:
             raise ValueError("mmr_lambda must be between 0 and 1")
-        chunks, matrix = self._all_vectors(kinds)
+        if not 0.0 <= heading_weight <= 1.0:
+            raise ValueError("heading_weight must be between 0 and 1")
+        chunks, matrix, heads = self._all_vectors(kinds)
         if not chunks:
             return []
         q = query_vec.astype(np.float32).reshape(-1)
@@ -260,6 +285,8 @@ class ChunkStore:
                 f"query dim {q.shape[0]} != index dim {matrix.shape[1]}; re-run ingest with the same embedder"
             )
         scores = matrix @ q
+        if heading_weight > 0.0 and heads is not None:
+            scores = (1.0 - heading_weight) * scores + heading_weight * (heads @ q)
         order = [int(i) for i in np.argsort(-scores, kind="stable") if float(scores[i]) >= min_score]
         if mmr_lambda >= 1.0 or len(order) <= 1:
             return [Hit(chunks[i], float(scores[i])) for i in order[:top_k]]

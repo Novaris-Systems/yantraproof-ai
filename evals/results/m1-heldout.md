@@ -1,19 +1,19 @@
 # M1 held-out retrieval check
 
-Generated 2026-12-11T20:37:25+00:00 · embedder `tfidf` · single ranked search over manuals, SOPs and work orders (top 5, MMR re-ranking per settings).
+Generated 2026-12-15T19:15:21+00:00 · embedder `tfidf` · single ranked search over manuals, SOPs and work orders (top 5, MMR re-ranking per settings).
 
-**Right source at rank 1–3: 9/10.** (Held-out check; not the M1 done-when.)
+**Right source at rank 1–3: 10/10.** (Held-out check; not the M1 done-when.)
 
-hit@1 0.60 · hit@3 0.90 · hit@5 1.00 · MRR 0.758 · right source anywhere in the `ask` view (3 document passages + 3 work orders): 10/10
+hit@1 0.60 · hit@3 1.00 · hit@5 1.00 · MRR 0.767 · right source anywhere in the `ask` view (3 document passages + 3 work orders): 10/10
 
 | ID | Question | Result | Rank | In `ask` view | Top result |
 |---|---|---|---|---|---|
-| H01 | Press 2 HMI shows 230 bar but the gauge shows 250 bar. Which one do I trust? | pass | 1 | yes | Work order WO-24-0229 · HP-02 · 2024-11-04 |
-| H02 | At what oil temperature does Press 2 trip? | **FAIL** | 4 | yes | KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 5. Routine Checks by the Operator |
+| H01 | Press 2 HMI shows 230 bar but the gauge shows 250 bar. Which one do I trust? | pass | 1 | yes | KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 3. Hydraulic System › 3.2 Pressure settings |
+| H02 | At what oil temperature does Press 2 trip? | pass | 2 | yes | KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 5. Routine Checks by the Operator |
 | H03 | The compressor restarted by itself while I was working on it. What does the LOTO SOP say for AC-01? | pass | 1 | yes | KPC-SOP-001 · Lockout–Tagout (LOTO) and Energy Isolation › 5. Asset Energy Sources and Isolation Points › 5.4 Air compressor AC-01 |
 | H04 | How often should the compressor oil separator element be changed? | pass | 2 | yes | KPC-MAN-AC01 · Air Compressor AC-01 — Rotary Screw Compressor: Equipment Manual Excerpt › 4. Fault-Finding › 4.3 Oil carry-over into the air lines |
-| H05 | Line A lathe turret won't clamp after indexing | pass | 1 | yes | Work order WO-26-0021 · CNC-A1 · 2026-01-21 |
-| H06 | Servo overheat alarm on the VMC in summer afternoons. Has this happened before? | pass | 2 | yes | KPC-MAN-VMC · Line B Vertical Machining Centres (VMC-B1, VMC-B2): Equipment Manual Excerpt › 3. Alarms and Fault-Finding › 3.5 B-420 Axis servo overheat |
+| H05 | Line A lathe turret won't clamp after indexing | pass | 1 | yes | KPC-MAN-CNC · Line A CNC Turning Centres (CNC-A1, CNC-A2): Equipment Manual Excerpt › 3. Alarms and Fault-Finding › 3.3 A-310 Turret clamp not confirmed |
+| H06 | Servo overheat alarm on the VMC in summer afternoons. Has this happened before? | pass | 3 | yes | KPC-MAN-VMC · Line B Vertical Machining Centres (VMC-B1, VMC-B2): Equipment Manual Excerpt › 3. Alarms and Fault-Finding › 3.5 B-420 Axis servo overheat |
 | H07 | Who approves deferring a preventive maintenance task a second time? | pass | 1 | yes | KPC-SOP-004 · Preventive Maintenance Schedule › 6. Missed or Deferred PM |
 | H08 | Coolant smells sour on the lathe and the parts are rusting | pass | 1 | yes | Work order WO-25-0013 · CNC-A1 · 2025-01-28 |
 | H09 | Is it OK to bypass the light curtain to finish this shift's blanks? | pass | 3 | yes | Work order WO-24-0153 · HP-02 · 2024-07-10 |

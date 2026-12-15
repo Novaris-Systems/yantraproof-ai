@@ -8,7 +8,7 @@ YantraProof AI turns a technician's fault report into a cited diagnosis path and
 
 | Component | Milestone | State |
 |---|---|---|
-| Retrieval over manuals, SOPs and past work orders with cited answers | M1 | **Built; done-when not yet met** — 7/10 questions return the right source at rank 1–3 (first run 5/10; held-out set 9/10). See [results](evals/results/m1-retrieval.md) and [design note](docs/architecture/m1-retrieval.md). |
+| Retrieval over manuals, SOPs and past work orders with cited answers | M1 | **Built; done-when not met** — 7/10 questions return the right source at rank 1–3 (first run 5/10; fresh held-out set 7/10). Offline keyword search has levelled off; next step needs an owner decision. See [results](evals/results/m1-retrieval.md) and [design note](docs/architecture/m1-retrieval.md). |
 | Workflow + approval gate + append-only audit log + repair capture | M2 | Not started |
 | Evaluation harness over 25 fault scenarios | M3 | Not started |
 | Website demo (scripted walkthrough) | M4 | Not started |
@@ -17,11 +17,12 @@ YantraProof AI turns a technician's fault report into a cited diagnosis path and
 
 | Check | Right source at rank 1–3 | hit@1 | MRR | Right source anywhere in what `ask` shows |
 |---|---|---|---|---|
-| [M1 questions](evals/results/m1-retrieval.md) — first run, before any tuning | 5/10 | 0.20 | 0.403 | — |
-| [M1 questions](evals/results/m1-retrieval.md) — current | **7/10** | 0.20 | 0.453 | 8/10 |
-| [Held-out questions](evals/results/m1-heldout.md) — written after the fixes, before their first run | 9/10 | 0.60 | 0.758 | 10/10 |
+| [M1 questions](evals/results/m1-retrieval.md) — first run, before any tuning (12 Dec) | 5/10 | 0.20 | 0.403 | — |
+| [M1 questions](evals/results/m1-retrieval.md) — current | **7/10** | 0.50 | 0.645 | 8/10 |
+| [Held-out set 1](evals/results/m1-heldout.md) — used for development since 16 Dec | 10/10 | 0.60 | 0.767 | 10/10 |
+| [Held-out set 2](evals/results/m1-heldout2.md) — never used for tuning | **7/10** | 0.60 | 0.658 | 8/10 |
 
-The three failing M1 questions and why they fail are explained in the [design note](docs/architecture/m1-retrieval.md#what-still-fails-and-why). Two of the four misses across both sets are facts that sit in markdown tables. `tests/test_m1_check.py` fails if the committed results stop matching what the code produces.
+Why the remaining questions fail, and what was tried, is in the [design note](docs/architecture/m1-retrieval.md#what-still-fails-and-why): the misses are wording gaps ("padlock" vs "lock") that keyword search cannot bridge. `tests/test_m1_check.py` fails if the committed results stop matching what the code produces.
 
 ## Quick start
 

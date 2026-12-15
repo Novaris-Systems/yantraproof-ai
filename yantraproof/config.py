@@ -56,6 +56,12 @@ class Settings:
     min_score: float = field(default_factory=lambda: float(_env("YANTRAPROOF_MIN_SCORE", "0.05")))
     # Diversity re-ranking (maximal marginal relevance). 1.0 = plain cosine ranking.
     mmr_lambda: float = field(default_factory=lambda: float(_env("YANTRAPROOF_MMR_LAMBDA", "0.7")))
+    # Weight of the title + section-heading field in relevance (0 = text only). Fixed at 0.3
+    # before it was first measured; see docs/architecture/m1-retrieval.md.
+    heading_weight: float = field(default_factory=lambda: float(_env("YANTRAPROOF_HEADING_WEIGHT", "0.3")))
+    # Also index every markdown table row as its own chunk (tables.py). Off by default:
+    # measured worse on the development questions (docs/architecture/m1-retrieval.md).
+    table_rows: bool = field(default_factory=lambda: _env("YANTRAPROOF_TABLE_ROWS", "0") not in ("0", "false", "no"))
 
 
 def get_settings() -> Settings:

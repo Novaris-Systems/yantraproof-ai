@@ -102,3 +102,21 @@ def test_index_from_an_older_schema_is_detected_and_rebuilt(tmp_path: Path) -> N
     store.add_document("d", "d.md", "D", "s", [(0, "h", "t")], np.array([_unit([1, 0])]))
     assert store.search(_unit([1, 0]))[0].chunk.text == "t"
     store.close()
+
+
+def test_heading_field_lifts_the_section_that_is_about_the_query(tmp_path: Path) -> None:
+    store = ChunkStore(tmp_path / "idx.sqlite")
+    text = np.vstack([_unit([1, 0.2, 0]), _unit([0.9, 0.1, 0.4])])
+    heads = np.vstack([_unit([0, 0, 1]), _unit([1, 0, 0])])  # second section's heading is about the query
+    store.add_document("d", "d.md", "D", "s", [(0, "passing mention", "a"), (1, "about it", "b")], text,
+                       head_embeddings=heads)
+    q = _unit([1, 0, 0])
+    assert [h.chunk.heading for h in store.search(q, top_k=2)] == ["passing mention", "about it"]
+    blended = store.search(q, top_k=2, heading_weight=0.3)
+    assert [h.chunk.heading for h in blended] == ["about it", "passing mention"]
+    assert blended[0].score == pytest.approx(0.7 * float(text[1] @ q) + 0.3 * 1.0, abs=1e-5)
+    with pytest.raises(ValueError):
+        store.search(q, heading_weight=-0.1)
+    with pytest.raises(ValueError, match="same shape"):
+        store.add_document("e", "e.md", "E", "s", [(0, "h", "t")], text[:1], head_embeddings=heads)
+    store.close()
