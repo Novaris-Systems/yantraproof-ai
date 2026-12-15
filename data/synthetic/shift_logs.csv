@@ -1,0 +1,588 @@
+date,shift,asset,logged_by,note
+2026-09-01,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-09-01,A,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-01,B,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-09-01,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-01,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-02,A,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-09-02,B,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-09-02,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-02,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-02,C,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-09-03,A,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-09-03,A,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-03,B,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-09-03,B,HP-02,T. Sawant,"Oil temp 46 °C at end of shift, normal."
+2026-09-03,C,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-09-04,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-04,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-04,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-04,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-04,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-04,C,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-09-04,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-05,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-05,A,AC-01,R. Patil,"Seen briefly: compressor belt squeal at start, motor overload trip. Cleared on reset; monitoring."
+2026-09-05,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-05,A,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-05,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-09-05,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-05,C,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-09-05,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-06,A,AC-01,R. Patil,"Seen briefly: compressor belt squeal at start, motor overload trip. Cleared on reset; monitoring."
+2026-09-07,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-09-07,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-07,B,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-09-07,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-07,C,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-09-08,A,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-09-08,B,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-09-08,B,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-09-08,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-08,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-09,A,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-09-09,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-09-09,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-09,B,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-09-09,B,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-09-09,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-09,C,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-09-09,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-10,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-10,B,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-09-10,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-10,C,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-09-10,C,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-09-10,C,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-09-11,A,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-09-11,A,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-09-11,B,CNC-A2,S. Kulkarni,Seen briefly: A-412 on CNC-A2 with reservoir full. Cleared on reset; monitoring.
+2026-09-11,B,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-09-11,C,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-09-11,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-11,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-12,A,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-09-12,A,HP-02,T. Sawant,"Oil temp 52 °C at end of shift, normal."
+2026-09-12,B,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-09-12,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-09-12,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-12,C,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-09-14,A,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-09-14,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-14,B,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-09-14,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-14,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-14,C,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-09-14,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-09-14,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-15,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-09-15,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-15,A,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-15,B,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-09-15,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-09-15,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-15,C,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-09-15,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-09-15,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-16,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-16,A,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-09-16,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-16,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-09-16,C,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-09-16,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-17,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-09-17,A,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-09-17,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-09-17,B,CNC-A2,S. Kulkarni,Seen briefly: CNC-A2 alarm A-310 turret clamp not confirmed. Cleared on reset; monitoring.
+2026-09-17,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-17,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-17,C,CNC-A2,S. Kulkarni,Seen briefly: CNC-A2 alarm A-310 turret clamp not confirmed. Cleared on reset; monitoring.
+2026-09-17,C,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-09-18,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-18,A,HP-02,T. Sawant,"Oil temp 46 °C at end of shift, normal."
+2026-09-18,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-18,B,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-09-18,C,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-09-19,A,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-09-19,A,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-19,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-19,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-19,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-21,A,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-09-21,A,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-09-21,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-21,B,HP-02,T. Sawant,"Oil temp 50 °C at end of shift, normal."
+2026-09-21,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-21,C,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-09-22,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-09-22,A,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-09-22,B,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-09-22,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-22,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-09-23,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-23,B,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-09-23,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-09-23,C,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-09-23,C,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-09-23,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-24,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-24,B,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-09-24,B,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-09-24,C,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-09-24,C,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-09-24,C,HP-02,T. Sawant,"Oil temp 48 °C at end of shift, normal."
+2026-09-25,A,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-09-25,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-25,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-25,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-09-26,A,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-09-26,A,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-09-26,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-26,B,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-09-26,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-26,C,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-09-26,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-09-26,C,HP-02,T. Sawant,"Oil temp 50 °C at end of shift, normal."
+2026-09-28,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-28,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-28,C,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-09-29,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-29,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-09-29,A,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-09-29,B,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-09-29,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-09-29,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-09-29,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-30,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-09-30,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-09-30,C,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-09-30,C,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-09-30,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-01,A,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-10-01,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-01,A,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-10-01,B,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-10-01,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-01,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-01,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-01,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-02,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-02,A,HP-02,T. Sawant,"Oil temp 46 °C at end of shift, normal."
+2026-10-02,B,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-10-02,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-02,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-02,C,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-10-02,C,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-10-03,A,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-10-03,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-03,B,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-10-03,B,AC-01,R. Patil,"Seen briefly: oil in VMC FRL bowls, oil carry-over from compressor. Cleared on reset; monitoring."
+2026-10-03,B,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-10-03,B,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-10-03,C,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-10-03,C,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-10-03,C,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-10-05,A,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-10-05,A,HP-02,T. Sawant,Seen briefly: return filter clogging indicator red on P2. Cleared on reset; monitoring.
+2026-10-05,B,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-10-05,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-05,C,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-10-05,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-06,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-06,A,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-06,B,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-10-06,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-06,C,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-10-06,C,HP-02,T. Sawant,Seen briefly: return filter clogging indicator red on P2. Cleared on reset; monitoring.
+2026-10-06,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-07,A,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-07,B,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-10-07,C,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-10-07,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-10-08,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-08,A,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-10-08,B,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-10-08,C,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-10-08,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-08,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-09,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-10-09,A,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-10-09,A,HP-02,T. Sawant,"Seen briefly: press 2 ram drifts down when stopped at top, tonnage normal. Cleared on reset; monitoring."
+2026-10-09,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-10-09,C,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-10-10,A,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-10-10,A,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-10-10,A,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-10-10,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-10,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-10,C,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-10-12,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-12,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-12,B,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-10-12,B,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-10-12,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-12,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-12,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-12,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-13,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-13,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-10-13,C,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-10-13,C,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-10-13,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-14,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-14,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-14,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-10-14,B,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-10-14,C,HP-02,T. Sawant,"Oil temp 48 °C at end of shift, normal."
+2026-10-14,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-14,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-15,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-15,A,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-10-15,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-10-15,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-15,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-10-15,C,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-10-15,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-15,C,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-10-16,A,HP-02,T. Sawant,"Oil temp 48 °C at end of shift, normal."
+2026-10-16,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-10-16,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-10-16,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-16,B,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-10-16,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-16,C,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-10-17,A,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-10-17,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-17,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-17,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-19,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-19,A,HP-02,T. Sawant,"Seen briefly: press 2 ram creeping down after stop, losing pressure under load. Cleared on reset; monitoring."
+2026-10-19,A,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-19,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-19,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-19,C,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-10-20,A,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-10-20,A,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-10-20,A,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-10-20,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-20,B,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-10-20,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-20,C,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-10-21,A,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-10-21,A,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-10-21,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-21,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-10-21,B,HP-02,T. Sawant,"Oil temp 50 °C at end of shift, normal."
+2026-10-21,C,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-10-21,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-22,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-22,A,HP-02,T. Sawant,"Oil temp 50 °C at end of shift, normal."
+2026-10-22,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-22,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-22,C,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-10-23,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-10-23,A,HP-02,T. Sawant,"Oil temp 46 °C at end of shift, normal."
+2026-10-23,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-23,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-10-23,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-23,C,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-10-24,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-10-24,A,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-10-24,A,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-10-24,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-10-24,B,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-10-24,C,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-10-24,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-26,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-10-26,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-26,B,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-10-26,B,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-10-26,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-10-26,C,HP-02,T. Sawant,"Oil temp 50 °C at end of shift, normal."
+2026-10-26,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-26,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-27,A,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-10-27,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-10-27,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-27,C,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-10-27,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-28,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-28,B,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-10-28,B,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-10-28,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-28,C,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-10-28,C,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-10-29,A,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-10-29,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-10-29,B,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-10-29,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-10-29,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-29,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-30,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-10-30,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-10-30,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-30,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-10-30,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-10-31,A,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-10-31,B,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-10-31,B,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-10-31,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-10-31,C,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-10-31,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-10-31,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-02,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-02,A,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-11-02,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-02,B,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-11-02,B,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-11-02,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-02,C,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-11-02,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-03,A,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-11-03,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-03,A,VMC-B2,M. Jadhav,Tool changes normal.
+2026-11-03,B,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-11-03,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-03,C,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-11-03,C,CNC-A1,S. Kulkarni,Seen briefly: CNC-A1 alarm A-101 spindle overload on finishing cut. Cleared on reset; monitoring.
+2026-11-03,C,CNC-A1,S. Kulkarni,Seen briefly: CNC-A1 alarm A-101 spindle overload on finishing cut. Cleared on reset; monitoring.
+2026-11-03,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-04,A,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-11-04,B,HP-02,T. Sawant,"Seen briefly: press 2 will not cycle, light curtain fault lamp on. Cleared on reset; monitoring."
+2026-11-04,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-04,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-04,C,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-11-04,C,CNC-A2,S. Kulkarni,"Seen briefly: A-205 on CNC-A2, spindle will not start. Cleared on reset; monitoring."
+2026-11-04,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-11-05,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-05,A,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-11-05,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-11-05,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-05,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-11-06,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-06,A,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-11-06,B,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-11-06,B,CNC-A2,S. Kulkarni,"Seen briefly: A-205 on CNC-A2, spindle will not start. Cleared on reset; monitoring."
+2026-11-06,B,HP-02,T. Sawant,"Seen briefly: press 2 will not cycle, light curtain fault lamp on. Cleared on reset; monitoring."
+2026-11-06,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-11-06,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-06,C,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-11-07,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-07,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-07,A,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-11-07,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-07,C,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-11-07,C,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-11-07,C,CNC-A1,S. Kulkarni,Seen briefly: CNC-A1 alarm A-101 spindle overload on finishing cut. Cleared on reset; monitoring.
+2026-11-07,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-08,C,CNC-A1,S. Kulkarni,Seen briefly: CNC-A1 alarm A-101 spindle overload on finishing cut. Cleared on reset; monitoring.
+2026-11-09,A,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-11-09,A,HP-02,T. Sawant,"Oil temp 52 °C at end of shift, normal."
+2026-11-09,B,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-11-09,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-11-09,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-09,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-09,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-11-10,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-10,A,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-11-10,A,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-11-10,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-10,B,HP-02,T. Sawant,"Oil temp 52 °C at end of shift, normal."
+2026-11-10,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-11-10,C,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-11-11,A,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-11-11,A,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-11-11,A,HP-02,T. Sawant,"Oil temp 46 °C at end of shift, normal."
+2026-11-11,B,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-11-11,B,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-11-11,B,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-11-11,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-12,A,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-11-12,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-12,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-12,C,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-11-12,C,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-11-12,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-13,A,HP-02,T. Sawant,"Oil temp 52 °C at end of shift, normal."
+2026-11-13,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-11-13,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-13,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-14,A,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-11-14,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-14,B,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-11-14,B,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-11-14,B,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-11-14,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-15,A,HP-02,T. Sawant,"Seen briefly: P2 ram sinking about 7 mm in 10 min, cylinder warm. Cleared on reset; monitoring."
+2026-11-15,A,HP-02,T. Sawant,"Seen briefly: P2 ram sinking about 7 mm in 10 min, cylinder warm. Cleared on reset; monitoring."
+2026-11-15,C,VMC-B2,S. Kulkarni,Seen briefly: chatter and poor finish on VMC-B2. Cleared on reset; monitoring.
+2026-11-16,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-16,A,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-11-16,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-16,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-16,B,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-11-16,B,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-11-16,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-11-17,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-17,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-17,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-17,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-17,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-17,C,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-11-17,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-17,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-11-18,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-18,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-18,B,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-11-18,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-18,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-11-19,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-19,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-19,B,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-11-19,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-19,C,CNC-A2,S. Kulkarni,Seen briefly: CNC-A2 alarm A-101 spindle overload on finishing cut. Cleared on reset; monitoring.
+2026-11-19,C,CNC-A2,S. Kulkarni,Seen briefly: CNC-A2 alarm A-101 spindle overload on finishing cut. Cleared on reset; monitoring.
+2026-11-20,A,AC-01,R. Patil,Discharge temp 80 °C; load/unload 6.5/7.5 bar.
+2026-11-20,A,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-11-20,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-11-20,B,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-11-20,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-11-20,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-20,C,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-11-20,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-21,A,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-21,A,HP-02,T. Sawant,"Oil temp 48 °C at end of shift, normal."
+2026-11-21,B,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-11-21,C,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-11-21,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-21,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-23,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-23,B,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-11-23,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-23,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-23,C,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-11-23,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-23,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-11-24,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-24,A,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-11-24,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-24,B,HP-02,T. Sawant,"Oil temp 46 °C at end of shift, normal."
+2026-11-24,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-24,C,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-11-25,A,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-11-25,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-25,B,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-11-25,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-25,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-26,A,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-11-26,A,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-11-26,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-26,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-26,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-11-27,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-27,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-27,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-27,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-27,B,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-11-27,C,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-11-27,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-11-28,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-11-28,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-11-28,B,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-11-28,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-28,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-11-28,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-28,C,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-11-28,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-11-30,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-11-30,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-11-30,C,HP-02,T. Sawant,"Oil temp 46 °C at end of shift, normal."
+2026-11-30,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-01,A,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-12-01,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-12-01,A,VMC-B2,M. Jadhav,Tool changes normal.
+2026-12-01,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-12-01,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-12-02,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-12-02,A,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-12-02,A,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-12-02,B,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-12-02,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-12-02,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-12-02,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-12-02,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-12-03,A,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-12-03,B,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-12-03,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-12-03,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-03,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-12-03,C,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-04,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-12-04,B,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-12-04,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-12-04,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-12-05,A,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-12-05,A,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-12-05,B,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-12-05,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-05,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-05,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-12-05,C,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-12-05,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-12-07,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-12-07,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-12-07,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-07,B,AC-01,R. Patil,Discharge temp 86 °C; load/unload 6.5/7.5 bar.
+2026-12-07,B,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-12-07,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-07,C,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-12-07,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-12-08,A,AC-01,R. Patil,Discharge temp 83 °C; load/unload 6.5/7.5 bar.
+2026-12-08,A,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-08,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-08,B,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-12-08,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-08,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-12-08,C,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-12-08,C,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-12-08,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-12-09,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-09,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-12-09,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-12-09,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-12-09,C,CNC-A2,S. Kulkarni,Coolant concentration 7 %.
+2026-12-10,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-12-10,B,VMC-B2,M. Jadhav,Tool changes normal.
+2026-12-10,C,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-10,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-12-11,A,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-12-11,A,CNC-A2,S. Kulkarni,Coolant concentration 5 %.
+2026-12-11,B,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-12-11,B,HP-02,T. Sawant,Light-curtain test with test rod OK.
+2026-12-11,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-11,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-12-11,C,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-12-11,C,HP-02,D. Joshi,Die change done; light curtain re-tested OK.
+2026-12-12,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-12-12,A,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-12-12,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-12,B,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-12-12,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-12,C,CNC-A1,S. Kulkarni,Warm-up program run; chuck pressure at job card value.
+2026-12-12,C,VMC-B2,M. Jadhav,Tool changes normal.
+2026-12-14,A,CNC-A1,S. Kulkarni,Coolant concentration 6 %.
+2026-12-14,A,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-12-14,A,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-14,B,CNC-A1,S. Kulkarni,Coolant concentration 5 %.
+2026-12-14,B,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-12-14,B,VMC-B2,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-14,C,CNC-A1,S. Kulkarni,Coolant concentration 7 %.
+2026-12-14,C,CNC-A2,S. Kulkarni,Coolant concentration 6 %.
+2026-12-14,C,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-12-15,A,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-12-15,A,VMC-B1,N. Pawar,Spindle taper cleaned at shift start.
+2026-12-15,B,CNC-A2,M. Jadhav,Slideway lube level OK.
+2026-12-15,B,HP-02,T. Sawant,Oil level mid sight glass; return filter indicator green.
+2026-12-15,B,VMC-B1,S. Kulkarni,"FRL at 6 bar, bowl drained."
+2026-12-15,C,AC-01,R. Patil,Receiver drain operating; oil level OK.
+2026-12-15,C,VMC-B2,M. Jadhav,Tool changes normal.

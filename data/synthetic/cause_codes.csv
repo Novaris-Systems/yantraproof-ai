@@ -1,0 +1,47 @@
+code,description,family
+HYD-RELIEF,Main relief valve passing oil or setting drifted,HP
+HYD-PUMP,Main hydraulic pump worn,HP
+HYD-PSEAL,Main cylinder piston seal bypass,HP
+HYD-CBV,Counterbalance valve leaking,HP
+HYD-COOLER,Oil cooler fouled on the water side,HP
+HYD-CTWATER,Low cooling-water flow to the oil cooler,HP
+HYD-RFILTER,Return-line filter clogged,HP
+HYD-SUCTION,Low oil level or suction strainer blocked (cavitation),HP
+HYD-AIRIN,Air drawn in at the pump suction,HP
+HYD-HOSE,Hydraulic hose assembly leaking,HP
+HYD-HEATER,Tank heater thermostat failed (cold oil),HP
+SAF-LC-ALIGN,Light curtain dirty or misaligned,HP
+SAF-LC-CABLE,Light-curtain cable damaged,HP
+ELE-PT1,Pressure transducer PT-1 faulty,HP
+ELE-COIL,Directional valve solenoid coil failed,HP
+OPS-WARMUP,Warm-up not run before production,ALL
+CNC-RUSEAL,Rotary union / rotary cylinder seals leaking,CNC
+CNC-PROX-DIRT,Turret clamp switch contaminated,CNC
+CNC-PROX-DMG,Turret clamp switch damaged,CNC
+CNC-BELT,Spindle belts worn or slipping,CNC
+CNC-BEARING,Spindle bearings worn,CNC
+CNC-CPUMP-JAM,Coolant pump jammed with chips,CNC
+CNC-CPUMP-MOTOR,Coolant pump motor seized,CNC
+CNC-COOLANT,Coolant concentration low / bacterial growth,CNC
+CNC-LUBEPUMP,Slideway lube pump not delivering,CNC
+CNC-LUBELINE,Slideway lube line broken,CNC
+CNC-ENCCABLE,Axis encoder cable damaged,CNC
+VMC-UNCLAMP-SEAL,Tool unclamp cylinder seals leaking,VMC
+AIR-SUPPLY-LOW,Plant air supply low (compressor side),VMC
+VMC-ATC-PROX,ATC cam proximity switch loose,VMC
+VMC-ATC-BRAKE,ATC motor brake worn,VMC
+VMC-TAPER,Spindle taper contaminated / pull studs worn,VMC
+VMC-LUBEFILTER,Slideway lube filter clogged,VMC
+VMC-FRL,Machine air filter-regulator blocked,VMC
+VMC-CABFAN,Electrical cabinet cooling failed,VMC
+VMC-ORIENT,Spindle orientation sensor out of adjustment,VMC
+AC-COOLER-FINS,Compressor cooler fins clogged,AC
+AC-THERMOVALVE,Compressor thermostatic valve stuck,AC
+AC-OILLEAK,Compressor oil leak / low oil level,AC
+AIR-LEAKS,Plant air network leaks,AC
+AC-INLETVALVE,Compressor inlet valve sticking,AC
+AC-AIRFILTER,Compressor air filter blocked,AC
+AC-SEPARATOR,Oil separator element failed,AC
+AC-DRAIN,Condensate drain stuck open,AC
+AC-BELT,Compressor drive belts worn,AC
+AC-PSENSOR,Compressor pressure sensor reading low,AC

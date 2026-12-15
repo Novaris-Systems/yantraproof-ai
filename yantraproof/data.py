@@ -117,3 +117,84 @@ def load_spares(path: Path | None = None) -> dict[str, Spare]:
             )
             for r in csv.DictReader(fh)
         }
+
+
+@dataclass(frozen=True)
+class Person:
+    name: str
+    role: str
+    shift: str
+    note: str
+
+
+ROLES = (
+    "operator", "technician", "maintenance_lead", "maintenance_manager",
+    "production_supervisor", "quality_inspector", "hse_officer", "stores",
+)
+
+
+def load_people(path: Path | None = None) -> dict[str, Person]:
+    path = path or SYNTHETIC_DIR / "people.csv"
+    with path.open(encoding="utf-8", newline="") as fh:
+        people = {r["name"]: Person(**r) for r in csv.DictReader(fh)}
+    bad = {p.role for p in people.values()} - set(ROLES)
+    if bad:
+        raise ValueError(f"unknown role(s) in {path}: {sorted(bad)}")
+    return people
+
+
+@dataclass(frozen=True)
+class ShiftNote:
+    date: str
+    shift: str
+    asset: str
+    logged_by: str
+    note: str
+
+
+def load_shift_logs(path: Path | None = None) -> list[ShiftNote]:
+    path = path or SYNTHETIC_DIR / "shift_logs.csv"
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8", newline="") as fh:
+        return [ShiftNote(**r) for r in csv.DictReader(fh)]
+
+
+CAPTURED_COLUMNS = (*WORK_ORDER_COLUMNS, "cause_code")
+
+
+def append_work_order(path: Path, wo: WorkOrder, cause_code: str) -> None:
+    """Append one captured repair (standard columns + the cause code the lead confirmed)."""
+    new = not path.exists()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(CAPTURED_COLUMNS))
+        if new:
+            w.writeheader()
+        w.writerow({**{c: getattr(wo, c) for c in WORK_ORDER_COLUMNS}, "cause_code": cause_code})
+
+
+@dataclass(frozen=True)
+class CauseCode:
+    code: str
+    description: str
+    family: str
+
+
+def load_cause_codes(path: Path | None = None) -> dict[str, CauseCode]:
+    path = path or SYNTHETIC_DIR / "cause_codes.csv"
+    with path.open(encoding="utf-8", newline="") as fh:
+        return {r["code"]: CauseCode(**r) for r in csv.DictReader(fh)}
+
+
+def load_work_order_cause_codes(seed_path: Path | None = None, captured_path: Path | None = None) -> dict[str, str]:
+    """{work-order id: cause code} for the seed history and any captured repairs."""
+    seed_path = seed_path or SYNTHETIC_DIR / "work_order_cause_codes.csv"
+    out: dict[str, str] = {}
+    if seed_path.exists():
+        with seed_path.open(encoding="utf-8", newline="") as fh:
+            out.update({r["id"]: r["cause_code"] for r in csv.DictReader(fh)})
+    if captured_path is not None and captured_path.exists():
+        with captured_path.open(encoding="utf-8", newline="") as fh:
+            out.update({r["id"]: r.get("cause_code", "") for r in csv.DictReader(fh)})
+    return out
