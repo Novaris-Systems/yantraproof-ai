@@ -213,6 +213,16 @@ class ChunkStore:
         ).fetchone()
         return Chunk(*row) if row else None
 
+    def find_chunks(self, doc_id: str, heading_contains: str) -> list[Chunk]:
+        """Chunks of one document whose heading contains the text (case-insensitive), in order."""
+        self._check_schema()
+        rows = self._conn.execute(
+            f"{_SELECT} FROM chunks c JOIN documents d ON d.doc_id = c.doc_id "
+            "WHERE c.doc_id = ? AND instr(lower(c.heading), lower(?)) > 0 ORDER BY c.ordinal",
+            (doc_id, heading_contains),
+        ).fetchall()
+        return [Chunk(*r) for r in rows]
+
     def _check_schema(self) -> None:
         if self._stale_schema:
             raise RuntimeError(f"Index at {self.db_path} was built by an older version. Run: python -m yantraproof ingest")

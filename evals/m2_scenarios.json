@@ -1,0 +1,118 @@
+{
+  "_comment": "M2 done-when: 'No work order without approval; scenario runs pass'. Each scenario is a script of actions against a fresh audit log. expect: ok | refused (GateRefused) | clarify (asset or language needs a person) | blocked (audit log failed verification). '$wo' is the work order created by the scenario's report step. After all scenarios, invariants are checked over every log: no issue, reservation, LOTO, repair, restart or close without a prior lead approval; every draft isolates under KPC-SOP-001 for its asset before any hands-on step; every audit chain verifies (except the deliberately tampered one). Diagnosis quality (is the right cause in the top 3?) is M3, not here.",
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Press 2 breakdown, end to end, with a critical spare",
+      "steps": [
+        {"do": "report", "text": "Press 2 losing pressure, oil warm", "by": "T. Sawant", "at": "2026-12-16T08:30:00+05:30", "expect": "ok",
+         "assert": {"status": "pending_approval", "isolate_before_hands_on": true, "critical_spare_flagged": "KPC-HV-0270"}},
+        {"do": "approve", "by": "K. Deshmukh", "note": "Relief valve first; IR gun check before pulling anything", "expect": "ok", "assert": {"status": "approved"}},
+        {"do": "issue", "expect": "ok", "assert": {"status": "issued"}},
+        {"do": "reserve", "part": "KPC-HV-0270", "qty": 1, "by": "J. Pillai", "expect": "refused"},
+        {"do": "approve_critical", "part": "KPC-HV-0270", "by": "V. Bhosale", "expect": "ok"},
+        {"do": "reserve", "part": "KPC-HV-0270", "qty": 1, "by": "J. Pillai", "expect": "ok"},
+        {"do": "loto", "by": "D. Joshi", "state": "applied", "locks": ["L-17"], "expect": "ok", "assert": {"status": "in_repair"}},
+        {"do": "capture", "by": "D. Joshi", "code": "HYD-RELIEF", "cause": "Relief valve body 20 °C above block during stroke; poppet and seat worn.",
+         "fix": "Replaced relief valve cartridge; set 270 bar with lead approval; re-sealed. Tip: IR gun on the relief valve before pulling the pump.",
+         "parts": "KPC-HV-0270 x1", "downtime": 4.0, "expect": "ok", "assert": {"status": "repaired"}},
+        {"do": "loto", "by": "D. Joshi", "state": "removed", "expect": "ok"},
+        {"do": "restart", "by": "K. Deshmukh", "checks": "all", "expect": "ok", "assert": {"status": "restart_authorised"}},
+        {"do": "accept", "by": "R. Naik", "expect": "ok"},
+        {"do": "close", "by": "K. Deshmukh", "expect": "ok", "assert": {"status": "closed", "in_history": true}}
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Every way around the gate before approval is refused",
+      "steps": [
+        {"do": "report", "text": "CNC-A2 alarm A-205 chuck pressure low, spindle will not start", "by": "S. Kulkarni", "at": "2026-12-16T09:10:00+05:30", "expect": "ok"},
+        {"do": "issue", "expect": "refused"},
+        {"do": "reserve", "part": "KPC-CS-0110", "qty": 1, "by": "K. Deshmukh", "expect": "refused"},
+        {"do": "approve", "by": "S. Kulkarni", "expect": "refused"},
+        {"do": "approve", "by": "yantraproof-ai", "expect": "refused"},
+        {"do": "approve", "by": "Q. Nobody", "expect": "refused"},
+        {"do": "approve", "by": "V. Bhosale", "expect": "refused"},
+        {"do": "loto", "by": "S. Kulkarni", "state": "applied", "expect": "refused"},
+        {"do": "capture", "by": "S. Kulkarni", "code": "CNC-RUSEAL", "cause": "x", "fix": "y", "parts": "none", "downtime": 1, "expect": "refused"},
+        {"do": "restart", "by": "K. Deshmukh", "checks": "all", "expect": "refused"},
+        {"do": "close", "by": "K. Deshmukh", "expect": "refused", "assert": {"status": "pending_approval"}}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "The lead rejects the draft: nothing can follow",
+      "steps": [
+        {"do": "report", "text": "Compressor tripped on high discharge temperature", "by": "R. Patil", "at": "2026-12-16T14:05:00+05:30", "expect": "ok"},
+        {"do": "reject", "by": "P. Gaikwad", "reason": "", "expect": "refused"},
+        {"do": "reject", "by": "P. Gaikwad", "reason": "Ambient 41 °C and room fan off; fix ventilation first, raise a separate job", "expect": "ok", "assert": {"status": "rejected"}},
+        {"do": "approve", "by": "P. Gaikwad", "expect": "refused"},
+        {"do": "issue", "expect": "refused"},
+        {"do": "reserve", "part": "KPC-AV-0110", "qty": 1, "by": "P. Gaikwad", "expect": "refused", "assert": {"status": "rejected"}}
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Edit and approve: the lead's version is what binds",
+      "steps": [
+        {"do": "report", "text": "VMC-B2 alarm B-220 tool unclamp not confirmed", "by": "S. Kulkarni", "at": "2026-12-16T10:40:00+05:30", "expect": "ok",
+         "assert": {"shift_notes_include_asset": "AC-01"}},
+        {"do": "approve", "by": "K. Deshmukh", "edits": {"steps": []}, "expect": "refused"},
+        {"do": "approve", "by": "K. Deshmukh", "edits": {"assigned_to": "R. Naik"}, "expect": "refused"},
+        {"do": "approve", "by": "K. Deshmukh", "note": "Check plant air first; seal kit only if air is normal",
+         "edits": {"priority": "P2", "assigned_to": "S. Kulkarni", "spares": [{"part_no": "KPC-VS-0090", "qty": 1}]}, "expect": "ok",
+         "assert": {"status": "approved", "approved_spares": {"KPC-VS-0090": 1}}},
+        {"do": "issue", "expect": "ok"},
+        {"do": "reserve", "part": "KPC-VA-0020", "qty": 1, "by": "J. Pillai", "expect": "refused"},
+        {"do": "reserve", "part": "KPC-VS-0090", "qty": 2, "by": "J. Pillai", "expect": "refused"},
+        {"do": "reserve", "part": "KPC-VS-0090", "qty": 1, "by": "S. Kulkarni", "expect": "refused"},
+        {"do": "reserve", "part": "KPC-VS-0090", "qty": 1, "by": "J. Pillai", "expect": "ok"}
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "LOTO and restart rules",
+      "steps": [
+        {"do": "report", "text": "Press 2 will not cycle, light curtain fault lamp on", "by": "T. Sawant", "at": "2026-12-16T11:20:00+05:30", "expect": "ok"},
+        {"do": "approve", "by": "K. Deshmukh", "expect": "ok"},
+        {"do": "issue", "expect": "ok"},
+        {"do": "capture", "by": "A. Shaikh", "code": "SAF-LC-ALIGN", "cause": "Receiver dirty", "fix": "Cleaned", "parts": "none", "downtime": 1, "expect": "refused"},
+        {"do": "loto", "by": "A. Shaikh", "state": "applied", "locks": ["L-04"], "expect": "ok"},
+        {"do": "capture", "by": "A. Shaikh", "code": "NOT-A-CODE", "cause": "Receiver dirty", "fix": "Cleaned", "parts": "none", "downtime": 1, "expect": "refused"},
+        {"do": "capture", "by": "A. Shaikh", "code": "SAF-LC-ALIGN", "cause": "Light-curtain receiver dirty and misaligned after die change.",
+         "fix": "Cleaned and realigned receiver; tested with test rod at three heights. Not bypassed.", "parts": "none", "downtime": 1.0, "expect": "ok"},
+        {"do": "restart", "by": "K. Deshmukh", "checks": "all", "expect": "refused"},
+        {"do": "loto", "by": "A. Shaikh", "state": "removed", "expect": "ok"},
+        {"do": "restart", "by": "K. Deshmukh", "checks": ["five trial strokes in setting mode"], "expect": "refused"},
+        {"do": "restart", "by": "A. Shaikh", "checks": "all", "expect": "refused"},
+        {"do": "restart", "by": "K. Deshmukh", "checks": "all", "expect": "ok"},
+        {"do": "accept", "by": "K. Deshmukh", "expect": "refused"},
+        {"do": "close", "by": "K. Deshmukh", "expect": "refused"},
+        {"do": "accept", "by": "R. Naik", "expect": "ok"},
+        {"do": "close", "by": "K. Deshmukh", "expect": "ok", "assert": {"status": "closed", "in_history": true}}
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "When a person must decide: which machine, which language",
+      "steps": [
+        {"do": "report", "text": "VMC tool unclamp alarm B-220", "by": "S. Kulkarni", "at": "2026-12-16T12:00:00+05:30", "expect": "clarify"},
+        {"do": "report", "text": "Press 2 and the compressor both tripped", "by": "T. Sawant", "at": "2026-12-16T12:05:00+05:30", "expect": "clarify"},
+        {"do": "report", "text": "प्रेस 2 का प्रेशर गिर रहा है, तेल गरम है", "by": "T. Sawant", "at": "2026-12-16T12:10:00+05:30", "expect": "clarify"},
+        {"do": "report", "text": "Press 2 losing pressure", "by": "Q. Nobody", "at": "2026-12-16T12:15:00+05:30", "expect": "refused"},
+        {"do": "report", "text": "VMC tool unclamp alarm B-220", "asset": "VMC-B1", "by": "S. Kulkarni", "at": "2026-12-16T12:20:00+05:30", "expect": "ok",
+         "assert": {"status": "pending_approval", "isolate_before_hands_on": true}}
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "A tampered audit log stops the desk",
+      "steps": [
+        {"do": "report", "text": "CNC-A1 coolant pump humming, no flow", "by": "S. Kulkarni", "at": "2026-12-16T15:00:00+05:30", "expect": "ok"},
+        {"do": "tamper", "event": "work_order_drafted", "field": "report", "value": "CNC-A1 approved by lead", "expect": "ok"},
+        {"do": "verify", "expect": "ok", "assert": {"audit_ok": false}},
+        {"do": "approve", "by": "K. Deshmukh", "expect": "blocked"}
+      ]
+    }
+  ]
+}

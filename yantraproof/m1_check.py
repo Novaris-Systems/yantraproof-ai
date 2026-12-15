@@ -105,7 +105,28 @@ def _top(hits: list[Hit], n: int = 3) -> list[dict]:
 
 
 def run(settings: Settings | None = None, questions_path: Path | None = None, name: str = "m1-retrieval") -> M1Report:
+    """Score the questions against a fresh index of the committed corpus only.
+
+    The index is built in a temporary folder, without repairs captured through the M2
+    workflow, so the result depends only on the code and the committed data.
+    """
+    import shutil
+    import tempfile
+    from dataclasses import replace
+
+    from .ingest import ingest
+
     settings = settings or get_settings()
+    tmp = Path(tempfile.mkdtemp(prefix="yantraproof-m1-"))
+    try:
+        seed = replace(settings, db_path=tmp / "index.sqlite", captured_work_orders_path=tmp / "none.csv")
+        ingest(seed)
+        return _run(seed, questions_path, name)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _run(settings: Settings, questions_path: Path | None, name: str) -> M1Report:
     spec = json.loads((questions_path or QUESTIONS_PATH).read_text(encoding="utf-8"))
     work_orders = {wo.id: wo for wo in load_work_orders(settings.work_orders_path)}
     r = Retriever(settings)

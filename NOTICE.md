@@ -9,7 +9,8 @@ YantraProof AI reuses the retrieval engine of AeroProof AI (Novaris-Systems/aero
 | `yantraproof/config.py` | Copied; settings renamed `YANTRAPROOF_*`, work-orders path added |
 | `yantraproof/store.py` | Adapted: document `kind` and `code`, explicit chunk keys for work orders, `kinds` filter, MMR re-ranking, schema-safe reset |
 | `yantraproof/ingest.py`, `retrieve.py`, `rag.py`, `llm.py`, `cli.py` | Adapted: work-order ingestion, metadata stripping, blended retrieval, maintenance system prompt, Hindi path |
-| `yantraproof/data.py`, `m1_check.py` | New |
+| `yantraproof/data.py`, `m1_check.py`, `tables.py`, `diagnose.py`, `workorders.py`, `m2_scenarios.py` | New |
+| `yantraproof/audit.py` | AeroProof's event-replay pattern; hash chain and verification are new |
 
 Decision for M1: copy, not a shared package. See `docs/architecture/m1-retrieval.md`, section "Engine reuse".
 

@@ -6,7 +6,22 @@
     python -m yantraproof ask "<question>"          # retrieve + answer + trace
     python -m yantraproof m1-check                  # the M1 done-when check
 
-Workflow, approval gate and audit log commands arrive with M2.
+M2 workflow (every command is checked against the roster and written to the audit log):
+
+    python -m yantraproof report "<fault>" --by "T. Sawant" [--asset HP-02]
+    python -m yantraproof wo list | wo show YP-26-0001
+    python -m yantraproof approve YP-26-0001 --by "K. Deshmukh" [--priority P2 --assign "D. Joshi" ...]
+    python -m yantraproof reject  YP-26-0001 --by "K. Deshmukh" --reason "..."
+    python -m yantraproof issue YP-26-0001
+    python -m yantraproof approve-critical YP-26-0001 --part KPC-HV-0270 --by "V. Bhosale"
+    python -m yantraproof reserve YP-26-0001 --part KPC-HV-0270 --qty 1 --by "J. Pillai"
+    python -m yantraproof loto YP-26-0001 --by "D. Joshi" --state applied --locks L-17
+    python -m yantraproof capture YP-26-0001 --by "D. Joshi" --code HYD-RELIEF --cause "..." --fix "..." --parts "KPC-HV-0270 x1" --downtime 4
+    python -m yantraproof restart YP-26-0001 --by "K. Deshmukh" --all-checks
+    python -m yantraproof accept YP-26-0001 --by "R. Naik"
+    python -m yantraproof close YP-26-0001 --by "K. Deshmukh"
+    python -m yantraproof audit verify | audit tail
+    python -m yantraproof scenarios                 # the M2 done-when scenario runs
 """
 
 from __future__ import annotations
@@ -100,6 +115,169 @@ def _cmd_m1_check(args: argparse.Namespace) -> int:
     return 0 if report.done or not args.strict else 4
 
 
+def render_diagnosis(diag, wo_id: str) -> str:
+    out = [f"DRAFT {wo_id} — awaiting maintenance lead approval (nothing is issued, reserved or restarted yet)",
+           f"Asset: {diag.asset} ({diag.asset_name})   Suggested priority: {diag.priority} (KPC-SOP-002 §4)",
+           f"Report: {diag.report}", ""]
+    if diag.retrieval_query != diag.report:
+        out += [f"Retrieval query: {diag.retrieval_query}", ""]
+    n = len(diag.similar_work_orders)
+    out.append(f"Probable causes (from {n} similar past faults{', WEAK match' if diag.weak_history_match else ''}):")
+    for c in diag.causes[:3]:
+        out.append(f"  {c.rank}. {c.label} [{c.code or 'uncoded'}] — {c.count}/{n}; e.g. {', '.join(c.work_orders[:3])}; "
+                   f"median downtime {c.median_downtime_h:g} h")
+    out += ["", "Plan (in this order):"]
+    for st in diag.steps:
+        out.append(f"  {st.order}. [{st.kind}] {st.text}")
+        out.append(f"       cites: {', '.join(st.citations)}")
+    if diag.spares:
+        out += ["", "Spares for the leading causes (proposed, not reserved):"]
+        for sp in diag.spares:
+            flag = f"  ⚠ {'; '.join(sp.flags)}" if sp.flags else ""
+            out.append(f"  {sp.part_no} {sp.description}: need {sp.qty:g} {sp.unit}, available {sp.available:g} "
+                       f"({sp.location}){flag}")
+    if diag.tips:
+        out += ["", "From senior technicians' past repairs:"]
+        out += [f"  {t['tip']} ({', '.join(t['work_orders'])})" for t in diag.tips]
+    if diag.shift_notes:
+        out += ["", "Shift notes, last 3 days:"]
+        out += [f"  {n['date']} {n['shift']} {n['asset']} ({n['logged_by']}): {n['note']}" for n in diag.shift_notes[-6:]]
+    out += ["", "Documents:"] + [f"  {d['citation']}  ({d['chunk_id']})" for d in diag.documents]
+    return "\n".join(out)
+
+
+def _desk():
+    from .workorders import WorkOrderDesk
+    from .llm import build_llm
+
+    s = get_settings()
+    llm = build_llm(s.llm, s.anthropic_model, s.max_tokens) if s.llm != "none" else None
+    return WorkOrderDesk(s, llm=llm)
+
+
+def _cmd_report(args: argparse.Namespace) -> int:
+    from .diagnose import NeedsClarification
+
+    try:
+        wo, diag = _desk().report_fault(args.text, args.by, asset=args.asset, reported_at=args.at)
+    except NeedsClarification as exc:
+        print(f"Need more information: {exc}")
+        if exc.candidates:
+            print(f"Re-run with --asset one of: {', '.join(exc.candidates)}")
+        return 3
+    print(diag.to_json() if args.json else render_diagnosis(diag, wo.wo_id))
+    return 0
+
+
+def _show(wo) -> None:
+    print(f"{wo.wo_id}  {wo.asset}  {wo.status}  reported {wo.reported_at} by {wo.reported_by}")
+    print(f"  report: {wo.report}")
+    if wo.approved_by:
+        print(f"  approved by {wo.approved_by}{' with edits ' + str(wo.edits) if wo.edits else ''}{': ' + wo.approval_note if wo.approval_note else ''}")
+    if wo.rejected_reason:
+        print(f"  rejected: {wo.rejected_reason}")
+    print(f"  approved spares: {wo.approved_spares if wo.status != 'pending_approval' else '(not yet approved)'}")
+    if wo.reserved:
+        print(f"  reserved: {wo.reserved}; critical approved by: {wo.critical_approved}")
+    print(f"  LOTO: {wo.loto}{' by ' + ', '.join(wo.loto_by) if wo.loto_by else ''}")
+    if wo.repair:
+        print(f"  repair: [{wo.repair['cause_code']}] {wo.repair['cause_found']} | {wo.repair['fix']}")
+    for who, label in ((wo.restart_authorised_by, "restart authorised by"), (wo.restart_accepted_by, "accepted by"),
+                       (wo.closed_by, "closed by")):
+        if who:
+            print(f"  {label} {who}")
+    print(f"  audit events: {wo.events}")
+
+
+def _cmd_wo(args: argparse.Namespace) -> int:
+    desk = _desk()
+    if args.action == "list":
+        for wo in desk.all().values():
+            if not args.status or wo.status == args.status:
+                print(f"{wo.wo_id}  {wo.asset:<7} {wo.status:<19} {wo.report[:60]}")
+        return 0
+    wo = desk.get(args.wo_id or "")
+    if wo is None:
+        print(f"unknown work order {args.wo_id}", file=sys.stderr)
+        return 2
+    if args.json:
+        import json
+
+        print(json.dumps(wo.to_dict(), indent=2, ensure_ascii=False))
+    else:
+        _show(wo)
+    return 0
+
+
+def _parse_spares(text: str) -> list[dict]:
+    lines = []
+    for item in filter(None, (x.strip() for x in text.split(","))):
+        part, _, qty = item.partition(":")
+        lines.append({"part_no": part.strip(), "qty": float(qty or 1)})
+    return lines
+
+
+def _gated(fn) -> int:
+    from .workorders import GateRefused
+
+    try:
+        wo = fn()
+    except GateRefused as exc:
+        print(f"REFUSED — {exc}", file=sys.stderr)
+        return 5
+    _show(wo)
+    return 0
+
+
+def _cmd_approve(args: argparse.Namespace) -> int:
+    edits = {}
+    if args.priority:
+        edits["priority"] = args.priority
+    if args.assign:
+        edits["assigned_to"] = args.assign
+    if args.spares is not None:
+        edits["spares"] = _parse_spares(args.spares)
+    if args.downtime is not None:
+        edits["estimated_downtime_h"] = args.downtime
+    return _gated(lambda: _desk().approve(args.wo_id, args.by, note=args.note or "", edits=edits or None))
+
+
+def _cmd_restart(args: argparse.Namespace) -> int:
+    from .workorders import restart_checks_for
+
+    desk = _desk()
+    wo = desk.get(args.wo_id)
+    checks = list(args.confirm or [])
+    if args.all_checks and wo is not None:
+        checks = restart_checks_for(wo.asset)
+    return _gated(lambda: desk.authorise_restart(args.wo_id, args.by, checks))
+
+
+def _cmd_audit(args: argparse.Namespace) -> int:
+    from .audit import AuditLog
+
+    log = AuditLog(get_settings().audit_path)
+    if args.action == "verify":
+        v = log.verify()
+        print(f"{'OK' if v.ok else 'BROKEN'} — {v.records} records" + ("" if v.ok else f"; first bad line {v.first_bad_line}: {v.reason}"))
+        return 0 if v.ok else 6
+    for r in log.read()[-args.n:]:
+        extra = {k: v for k, v in r.items() if k not in {"seq", "ts", "event", "actor", "role", "prev", "hash", "draft"}}
+        print(f"{r['seq']:>4} {r['ts']} {r['event']:<24} {r['actor']} ({r['role']}) {extra}")
+    return 0
+
+
+def _cmd_scenarios(args: argparse.Namespace) -> int:
+    from .m2_scenarios import render_markdown, run_all, write_results
+
+    report = run_all(get_settings())
+    text = render_markdown(report)
+    print(text)
+    if not args.no_write:
+        print(f"Written: {write_results(report, text)}")
+    return 0 if report["passed"] == report["total"] else 4
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="yantraproof", description="YantraProof AI — governed maintenance copilot (public prototype)")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -128,6 +306,98 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--questions", default=None, help="alternative question file (e.g. evals/m1_heldout_questions.json)")
     p.add_argument("--name", default=None, help="results file stem (default m1-retrieval, or m1-heldout with --questions)")
     p.set_defaults(fn=_cmd_m1_check)
+
+    # ---- M2 workflow ----
+    p = sub.add_parser("report", help="report a fault: diagnosis + draft work order (pending approval)")
+    p.add_argument("text")
+    p.add_argument("--by", required=True, help="who is reporting (must be on the roster)")
+    p.add_argument("--asset", default=None)
+    p.add_argument("--at", default=None, help="ISO time of the report (default now)")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=_cmd_report)
+
+    p = sub.add_parser("wo", help="list or show work orders (replayed from the audit log)")
+    p.add_argument("action", choices=["list", "show"])
+    p.add_argument("wo_id", nargs="?")
+    p.add_argument("--status", default=None)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=_cmd_wo)
+
+    p = sub.add_parser("approve", help="maintenance lead approves (optionally with edits)")
+    p.add_argument("wo_id")
+    p.add_argument("--by", required=True)
+    p.add_argument("--note", default="")
+    p.add_argument("--priority", choices=["P1", "P2", "P3", "P4"])
+    p.add_argument("--assign", help="technician to assign")
+    p.add_argument("--spares", help='replace the spares list, e.g. "KPC-HV-0270:1,KPC-OIL-046:10"')
+    p.add_argument("--downtime", type=float)
+    p.set_defaults(fn=_cmd_approve)
+
+    p = sub.add_parser("reject", help="maintenance lead rejects with a reason")
+    p.add_argument("wo_id")
+    p.add_argument("--by", required=True)
+    p.add_argument("--reason", required=True)
+    p.set_defaults(fn=lambda a: _gated(lambda: _desk().reject(a.wo_id, a.by, a.reason)))
+
+    p = sub.add_parser("issue", help="issue an approved work order to the shop floor")
+    p.add_argument("wo_id")
+    p.set_defaults(fn=lambda a: _gated(lambda: _desk().issue(a.wo_id)))
+
+    p = sub.add_parser("approve-critical", help="maintenance manager approves a critical spare")
+    p.add_argument("wo_id")
+    p.add_argument("--part", required=True)
+    p.add_argument("--by", required=True)
+    p.set_defaults(fn=lambda a: _gated(lambda: _desk().approve_critical_spare(a.wo_id, a.part, a.by)))
+
+    p = sub.add_parser("reserve", help="reserve a spare against an approved work order")
+    p.add_argument("wo_id")
+    p.add_argument("--part", required=True)
+    p.add_argument("--qty", type=float, default=1)
+    p.add_argument("--by", required=True)
+    p.set_defaults(fn=lambda a: _gated(lambda: _desk().reserve(a.wo_id, a.part, a.qty, a.by)))
+
+    p = sub.add_parser("loto", help="technician records LOTO applied or removed")
+    p.add_argument("wo_id")
+    p.add_argument("--by", required=True)
+    p.add_argument("--state", required=True, choices=["applied", "removed"])
+    p.add_argument("--locks", default="")
+    p.set_defaults(fn=lambda a: _gated(lambda: _desk().record_loto(a.wo_id, a.by, a.state, [x for x in a.locks.split(",") if x])))
+
+    p = sub.add_parser("capture", help="technician records the cause found and the fix")
+    p.add_argument("wo_id")
+    p.add_argument("--by", required=True)
+    p.add_argument("--code", required=True, help="cause code (see data/synthetic/cause_codes.csv)")
+    p.add_argument("--cause", required=True)
+    p.add_argument("--fix", required=True)
+    p.add_argument("--parts", default="none")
+    p.add_argument("--downtime", type=float, required=True)
+    p.set_defaults(fn=lambda a: _gated(lambda: _desk().capture_repair(a.wo_id, a.by, a.code, a.cause, a.fix, a.parts, a.downtime)))
+
+    p = sub.add_parser("restart", help="maintenance lead authorises restart (KPC-SOP-002 §7 checks)")
+    p.add_argument("wo_id")
+    p.add_argument("--by", required=True)
+    p.add_argument("--confirm", action="append", help="a check that was done (repeatable)")
+    p.add_argument("--all-checks", action="store_true", help="confirm every SOP-002 §7 check for this asset")
+    p.set_defaults(fn=_cmd_restart)
+
+    p = sub.add_parser("accept", help="production supervisor accepts the machine back")
+    p.add_argument("wo_id")
+    p.add_argument("--by", required=True)
+    p.set_defaults(fn=lambda a: _gated(lambda: _desk().accept_restart(a.wo_id, a.by)))
+
+    p = sub.add_parser("close", help="maintenance lead closes; the repair joins the searchable history")
+    p.add_argument("wo_id")
+    p.add_argument("--by", required=True)
+    p.set_defaults(fn=lambda a: _gated(lambda: _desk().close(a.wo_id, a.by)))
+
+    p = sub.add_parser("audit", help="verify or show the audit log")
+    p.add_argument("action", choices=["verify", "tail"])
+    p.add_argument("-n", type=int, default=20)
+    p.set_defaults(fn=_cmd_audit)
+
+    p = sub.add_parser("scenarios", help="run the M2 scenario runs (done-when)")
+    p.add_argument("--no-write", action="store_true")
+    p.set_defaults(fn=_cmd_scenarios)
 
     args = parser.parse_args(argv)
     try:
