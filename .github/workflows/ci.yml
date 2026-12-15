@@ -27,6 +27,7 @@ jobs:
           python -m yantraproof ingest
           python -m yantraproof m1-check --out ci-results
           python -m yantraproof m1-check --questions evals/m1_heldout_questions.json --out ci-results
+          python -m yantraproof m1-check --questions evals/m1_heldout2_questions.json --name m1-heldout2 --out ci-results
       - name: Upload check results
         if: always()
         uses: actions/upload-artifact@v4
