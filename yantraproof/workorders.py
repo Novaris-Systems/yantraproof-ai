@@ -28,7 +28,7 @@ itself logged (``gate_refused``), so attempts to go around the gate leave eviden
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .audit import AuditLog
 from .config import Settings, get_settings
@@ -36,6 +36,7 @@ from .data import WorkOrder, append_work_order, load_cause_codes, load_people, l
 from .diagnose import Diagnosis, diagnose
 
 SYSTEM = "yantraproof-ai"
+PLANT_TZ = timezone(timedelta(hours=5, minutes=30), "IST")  # Kaveri Precision Components, Pune
 SYSTEM_ROLE = "system"
 
 # KPC-SOP-002 §7 asset-specific return-to-service checks (a test keeps this in step with the SOP text).
@@ -188,7 +189,9 @@ class WorkOrderDesk:
                      reported_at: str | None = None) -> tuple[WorkOrderState, Diagnosis]:
         if self._role(reported_by) == "unknown":
             self._refuse("report a fault", reported_by, None, f"'{reported_by}' is not on the roster")
-        at = reported_at or datetime.now(timezone.utc).isoformat(timespec="seconds")
+        # Report times are in plant time, so a 1 a.m. breakdown in Pune is dated that day.
+        # (Audit-log timestamps stay in UTC.)
+        at = reported_at or datetime.now(PLANT_TZ).isoformat(timespec="seconds")
         diag = diagnose(text, at, asset=asset, settings=self.settings, reserved=self._open_reservations(), llm=self.llm)
         self.log.append("fault_reported", actor=reported_by, role=self._role(reported_by), asset=diag.asset,
                         report=text, reported_at=at)
