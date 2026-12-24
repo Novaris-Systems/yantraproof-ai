@@ -37,6 +37,16 @@ class Settings:
     db_path: Path = field(
         default_factory=lambda: Path(_env("YANTRAPROOF_DB_PATH", str(REPO_ROOT / ".yantraproof" / "index.sqlite")))
     )
+    # M2 runtime state (never committed): the audit log is the system of record for work orders;
+    # repairs closed by a maintenance lead are appended to the captured work-order file and indexed.
+    audit_path: Path = field(
+        default_factory=lambda: Path(_env("YANTRAPROOF_AUDIT_PATH", str(REPO_ROOT / ".yantraproof" / "audit.jsonl")))
+    )
+    captured_work_orders_path: Path = field(
+        default_factory=lambda: Path(
+            _env("YANTRAPROOF_CAPTURED_WORK_ORDERS", str(REPO_ROOT / ".yantraproof" / "captured_work_orders.csv"))
+        )
+    )
 
     # Chunking (manuals and SOPs; each work order is always one chunk)
     chunk_chars: int = field(default_factory=lambda: int(_env("YANTRAPROOF_CHUNK_CHARS", "900")))

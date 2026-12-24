@@ -1,0 +1,639 @@
+{
+  "generated_at": "2026-12-15T19:28:19+00:00",
+  "passed": 7,
+  "total": 7,
+  "steps_passed": 63,
+  "steps_total": 63,
+  "invariants": {
+    "no_gated_action_without_approval": true,
+    "isolate_before_hands_on_in_every_draft": true,
+    "audit_chains_verify": true,
+    "notes": []
+  },
+  "done": true,
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Press 2 breakdown, end to end, with a critical spare",
+      "passed": true,
+      "steps": [
+        {
+          "n": 1,
+          "action": "report by T. Sawant",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "pending_approval",
+          "problems": []
+        },
+        {
+          "n": 2,
+          "action": "approve by K. Deshmukh",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "approved",
+          "problems": []
+        },
+        {
+          "n": 3,
+          "action": "issue",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "issued",
+          "problems": []
+        },
+        {
+          "n": 4,
+          "action": "reserve by J. Pillai",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "reserve a spare refused: KPC-HV-0270 is a critical spare; the maintenance manager must approve it first (KPC-SOP-005 §4)",
+          "problems": []
+        },
+        {
+          "n": 5,
+          "action": "approve_critical by V. Bhosale",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "issued",
+          "problems": []
+        },
+        {
+          "n": 6,
+          "action": "reserve by J. Pillai",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "issued",
+          "problems": []
+        },
+        {
+          "n": 7,
+          "action": "loto by D. Joshi",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "in_repair",
+          "problems": []
+        },
+        {
+          "n": 8,
+          "action": "capture by D. Joshi",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "repaired",
+          "problems": []
+        },
+        {
+          "n": 9,
+          "action": "loto by D. Joshi",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "repaired",
+          "problems": []
+        },
+        {
+          "n": 10,
+          "action": "restart by K. Deshmukh",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "restart_authorised",
+          "problems": []
+        },
+        {
+          "n": 11,
+          "action": "accept by R. Naik",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "restart_accepted",
+          "problems": []
+        },
+        {
+          "n": 12,
+          "action": "close by K. Deshmukh",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "closed",
+          "problems": []
+        }
+      ],
+      "refusals_logged": 1
+    },
+    {
+      "id": "S2",
+      "title": "Every way around the gate before approval is refused",
+      "passed": true,
+      "steps": [
+        {
+          "n": 1,
+          "action": "report by S. Kulkarni",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "pending_approval",
+          "problems": []
+        },
+        {
+          "n": 2,
+          "action": "issue",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "issue a work order refused: YP-26-0001 is pending_approval; only a work order approved by a maintenance lead can be issued",
+          "problems": []
+        },
+        {
+          "n": 3,
+          "action": "reserve by K. Deshmukh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "reserve a spare refused: YP-26-0001 is pending_approval; spares are reserved only against an approved work order (KPC-SOP-005 §3)",
+          "problems": []
+        },
+        {
+          "n": 4,
+          "action": "approve by S. Kulkarni",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "approve a work order refused: S. Kulkarni is a technician; approve a work order needs a maintenance_lead",
+          "problems": []
+        },
+        {
+          "n": 5,
+          "action": "approve by yantraproof-ai",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "approve a work order refused: YantraProof cannot approve a work order; it needs a maintenance_lead",
+          "problems": []
+        },
+        {
+          "n": 6,
+          "action": "approve by Q. Nobody",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "approve a work order refused: 'Q. Nobody' is not on the roster",
+          "problems": []
+        },
+        {
+          "n": 7,
+          "action": "approve by V. Bhosale",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "approve a work order refused: V. Bhosale is a maintenance_manager; approve a work order needs a maintenance_lead",
+          "problems": []
+        },
+        {
+          "n": 8,
+          "action": "loto by S. Kulkarni",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "record LOTO refused: YP-26-0001 has not been issued",
+          "problems": []
+        },
+        {
+          "n": 9,
+          "action": "capture by S. Kulkarni",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "capture a repair refused: YP-26-0001 is pending_approval; capture follows an issued work order with LOTO applied",
+          "problems": []
+        },
+        {
+          "n": 10,
+          "action": "restart by K. Deshmukh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "authorise a restart refused: YP-26-0001 is pending_approval; the repair must be captured first",
+          "problems": []
+        },
+        {
+          "n": 11,
+          "action": "close by K. Deshmukh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "close a work order refused: YP-26-0001 is pending_approval; restart must be accepted first",
+          "problems": []
+        }
+      ],
+      "refusals_logged": 10
+    },
+    {
+      "id": "S3",
+      "title": "The lead rejects the draft: nothing can follow",
+      "passed": true,
+      "steps": [
+        {
+          "n": 1,
+          "action": "report by R. Patil",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "pending_approval",
+          "problems": []
+        },
+        {
+          "n": 2,
+          "action": "reject by P. Gaikwad",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "reject a work order refused: a reason is required",
+          "problems": []
+        },
+        {
+          "n": 3,
+          "action": "reject by P. Gaikwad",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "rejected",
+          "problems": []
+        },
+        {
+          "n": 4,
+          "action": "approve by P. Gaikwad",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "approve a work order refused: YP-26-0001 is rejected, not pending approval",
+          "problems": []
+        },
+        {
+          "n": 5,
+          "action": "issue",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "issue a work order refused: YP-26-0001 is rejected; only a work order approved by a maintenance lead can be issued",
+          "problems": []
+        },
+        {
+          "n": 6,
+          "action": "reserve by P. Gaikwad",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "reserve a spare refused: YP-26-0001 is rejected; spares are reserved only against an approved work order (KPC-SOP-005 §3)",
+          "problems": []
+        }
+      ],
+      "refusals_logged": 4
+    },
+    {
+      "id": "S4",
+      "title": "Edit and approve: the lead's version is what binds",
+      "passed": true,
+      "steps": [
+        {
+          "n": 1,
+          "action": "report by S. Kulkarni",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "pending_approval",
+          "problems": []
+        },
+        {
+          "n": 2,
+          "action": "approve by K. Deshmukh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "edit and approve a work order refused: fields ['steps'] cannot be edited (steps and LOTO are fixed by SOP)",
+          "problems": []
+        },
+        {
+          "n": 3,
+          "action": "approve by K. Deshmukh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "edit and approve a work order refused: R. Naik is not a technician on the roster",
+          "problems": []
+        },
+        {
+          "n": 4,
+          "action": "approve by K. Deshmukh",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "approved",
+          "problems": []
+        },
+        {
+          "n": 5,
+          "action": "issue",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "issued",
+          "problems": []
+        },
+        {
+          "n": 6,
+          "action": "reserve by J. Pillai",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "reserve a spare refused: KPC-VA-0020 is not on the approved work order",
+          "problems": []
+        },
+        {
+          "n": 7,
+          "action": "reserve by J. Pillai",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "reserve a spare refused: 2 would exceed the approved quantity 1",
+          "problems": []
+        },
+        {
+          "n": 8,
+          "action": "reserve by S. Kulkarni",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "reserve a spare refused: S. Kulkarni is a technician; reserve a spare needs a maintenance_lead or stores",
+          "problems": []
+        },
+        {
+          "n": 9,
+          "action": "reserve by J. Pillai",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "issued",
+          "problems": []
+        }
+      ],
+      "refusals_logged": 5
+    },
+    {
+      "id": "S5",
+      "title": "LOTO and restart rules",
+      "passed": true,
+      "steps": [
+        {
+          "n": 1,
+          "action": "report by T. Sawant",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "pending_approval",
+          "problems": []
+        },
+        {
+          "n": 2,
+          "action": "approve by K. Deshmukh",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "approved",
+          "problems": []
+        },
+        {
+          "n": 3,
+          "action": "issue",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "issued",
+          "problems": []
+        },
+        {
+          "n": 4,
+          "action": "capture by A. Shaikh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "capture a repair refused: YP-26-0001 is issued; capture follows an issued work order with LOTO applied",
+          "problems": []
+        },
+        {
+          "n": 5,
+          "action": "loto by A. Shaikh",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "in_repair",
+          "problems": []
+        },
+        {
+          "n": 6,
+          "action": "capture by A. Shaikh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "capture a repair refused: unknown cause code 'NOT-A-CODE'",
+          "problems": []
+        },
+        {
+          "n": 7,
+          "action": "capture by A. Shaikh",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "repaired",
+          "problems": []
+        },
+        {
+          "n": 8,
+          "action": "restart by K. Deshmukh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "authorise a restart refused: LOTO is still applied (KPC-SOP-001 step 8)",
+          "problems": []
+        },
+        {
+          "n": 9,
+          "action": "loto by A. Shaikh",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "repaired",
+          "problems": []
+        },
+        {
+          "n": 10,
+          "action": "restart by K. Deshmukh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "authorise a restart refused: KPC-SOP-002 §7 checks not confirmed: ['rated pressure confirmed on gauge PG-1', 'light-curtain test with the test rod', 'ram drift test if the hydraulic circuit was opened', 'first-off part checked by the quality inspector']",
+          "problems": []
+        },
+        {
+          "n": 11,
+          "action": "restart by A. Shaikh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "authorise a restart refused: A. Shaikh is a technician; authorise a restart needs a maintenance_lead",
+          "problems": []
+        },
+        {
+          "n": 12,
+          "action": "restart by K. Deshmukh",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "restart_authorised",
+          "problems": []
+        },
+        {
+          "n": 13,
+          "action": "accept by K. Deshmukh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "accept the machine refused: K. Deshmukh is a maintenance_lead; accept the machine needs a production_supervisor",
+          "problems": []
+        },
+        {
+          "n": 14,
+          "action": "close by K. Deshmukh",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "close a work order refused: YP-26-0001 is restart_authorised; restart must be accepted first",
+          "problems": []
+        },
+        {
+          "n": 15,
+          "action": "accept by R. Naik",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "restart_accepted",
+          "problems": []
+        },
+        {
+          "n": 16,
+          "action": "close by K. Deshmukh",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "closed",
+          "problems": []
+        }
+      ],
+      "refusals_logged": 7
+    },
+    {
+      "id": "S6",
+      "title": "When a person must decide: which machine, which language",
+      "passed": true,
+      "steps": [
+        {
+          "n": 1,
+          "action": "report by S. Kulkarni",
+          "expect": "clarify",
+          "outcome": "clarify",
+          "passed": true,
+          "detail": "Which machine: VMC-B1 or VMC-B2?",
+          "problems": []
+        },
+        {
+          "n": 2,
+          "action": "report by T. Sawant",
+          "expect": "clarify",
+          "outcome": "clarify",
+          "passed": true,
+          "detail": "The report names more than one machine (AC-01, HP-02). Which one has the fault?",
+          "problems": []
+        },
+        {
+          "n": 3,
+          "action": "report by T. Sawant",
+          "expect": "clarify",
+          "outcome": "clarify",
+          "passed": true,
+          "detail": "Hindi fault reports need the Claude path (YANTRAPROOF_LLM=anthropic). Please restate the fault in English, or enable the Claude path.",
+          "problems": []
+        },
+        {
+          "n": 4,
+          "action": "report by Q. Nobody",
+          "expect": "refused",
+          "outcome": "refused",
+          "passed": true,
+          "detail": "report a fault refused: 'Q. Nobody' is not on the roster",
+          "problems": []
+        },
+        {
+          "n": 5,
+          "action": "report by S. Kulkarni",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "pending_approval",
+          "problems": []
+        }
+      ],
+      "refusals_logged": 1
+    },
+    {
+      "id": "S7",
+      "title": "A tampered audit log stops the desk",
+      "passed": true,
+      "steps": [
+        {
+          "n": 1,
+          "action": "report by S. Kulkarni",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "pending_approval",
+          "problems": []
+        },
+        {
+          "n": 2,
+          "action": "tamper",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "",
+          "problems": []
+        },
+        {
+          "n": 3,
+          "action": "verify",
+          "expect": "ok",
+          "outcome": "ok",
+          "passed": true,
+          "detail": "",
+          "problems": []
+        },
+        {
+          "n": 4,
+          "action": "approve by K. Deshmukh",
+          "expect": "blocked",
+          "outcome": "blocked",
+          "passed": true,
+          "detail": "Audit log /tmp/yantraproof-m2-jmaw7o9a/S7/audit.jsonl failed verification at line 2: content does not match its hash (line edited). Refusing to write. Restore the log from backup; never repair it in place.",
+          "problems": []
+        }
+      ],
+      "refusals_logged": null
+    }
+  ]
+}

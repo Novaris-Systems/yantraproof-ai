@@ -64,6 +64,21 @@ def test_knowledge_base_has_8_to_10_manual_and_sop_excerpts_with_ids_and_loto() 
     assert "KPC-SOP-001" in codes  # lockout–tagout
 
 
+def test_every_work_order_has_a_known_cause_code_and_shift_logs_are_consistent() -> None:
+    from yantraproof.data import load_cause_codes, load_people, load_shift_logs, load_work_order_cause_codes
+
+    codes = load_work_order_cause_codes()
+    taxonomy = load_cause_codes()
+    assert set(codes) == {w.id for w in load_work_orders()}
+    assert set(codes.values()) <= set(taxonomy)
+    people, assets = load_people(), load_assets()
+    notes = load_shift_logs()
+    assert len(notes) > 300
+    for n in notes:
+        assert n.asset in assets and n.logged_by in people and n.shift in "ABC"
+        assert "2026-09-01" <= n.date <= "2026-12-15"
+
+
 def test_generator_reproduces_the_committed_work_orders() -> None:
     path = REPO_ROOT / "scripts" / "generate_synthetic_data.py"
     spec = importlib.util.spec_from_file_location("_kpc_generator", path)
@@ -76,6 +91,13 @@ def test_generator_reproduces_the_committed_work_orders() -> None:
         sys.modules.pop("_kpc_generator", None)
     committed = load_work_orders()
     assert [e["id"] for e in generated] == [w.id for w in committed]
+    from yantraproof.data import load_shift_logs, load_work_order_cause_codes
+
+    assert {e["id"]: e["cause_code"] for e in generated} == load_work_order_cause_codes()
+    shift = module.generate_shift_logs(generated)
+    assert [(r["date"].isoformat(), r["shift"], r["asset"], r["logged_by"], r["note"]) for r in shift] == [
+        (n.date, n.shift, n.asset, n.logged_by, n.note) for n in load_shift_logs()
+    ]
     for e, w in zip(generated, committed):
         assert (e["date"].isoformat(), e["asset"], e["symptom"], e["cause_found"], e["fix"], e["parts_used"],
                 float(e["downtime_hours"]), e["technician"]) == (

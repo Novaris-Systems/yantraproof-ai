@@ -32,6 +32,7 @@ from .store import ChunkStore, sha256_text
 from .tables import table_row_chunks
 
 WORK_ORDERS_DOC_ID = "work-orders"
+CAPTURED_DOC_ID = "captured-work-orders"
 _TABLE_ROW = " › table row: "
 _KIND_BY_FOLDER = {"manuals": "manual", "sops": "sop"}
 
@@ -160,8 +161,15 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
         for _, h, t in triples
     ]
     wo_texts = [_embed_text_work_order(h, t) for _, h, t in wo_triples]
+    captured_texts = []
+    if settings.captured_work_orders_path.exists():
+        cap_assets = assets or load_assets(settings.work_orders_path.parent / "assets.csv")
+        captured_texts = [_embed_text_work_order(w.heading, w.render(cap_assets.get(w.asset)))
+                          for w in load_work_orders(settings.captured_work_orders_path)]
     embedder = build_embedder(settings.embedder, settings.voyage_model)
-    embedder.fit(section_texts + wo_texts)
+    # Captured repairs are part of the vocabulary, so words that first appear in a repair
+    # record ("pitted") are searchable.
+    embedder.fit(section_texts + wo_texts + captured_texts)
 
     store = ChunkStore(settings.db_path)
     if reset:
@@ -197,6 +205,7 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
         )
 
     embedder.save(embedder_path(settings))
+    index_captured_work_orders(settings, store, embedder)
     store.set_meta("embedder", settings.embedder)
     store.set_meta("chunking", json.dumps({"chars": settings.chunk_chars, "overlap": settings.chunk_overlap}))
     store.set_meta("work_orders", str(len(work_orders)))
@@ -204,3 +213,38 @@ def ingest(settings: Settings | None = None, reset: bool = True) -> IngestReport
     n_docs, n_chunks = store.count()
     store.close()
     return IngestReport(n_docs, n_chunks, len(work_orders), settings.embedder, settings.db_path)
+
+
+def index_captured_work_orders(settings: Settings, store: ChunkStore | None = None, embedder=None) -> int:
+    """Index repairs captured through the M2 workflow with the embedder fitted at ingest.
+
+    ``ingest`` calls this after fitting on seed + captured text. Called on its own, it reuses
+    the saved embedder, so words that appear only in new repairs are not yet in the
+    vocabulary; ``WorkOrderDesk.close`` therefore runs a full ``ingest`` instead.
+    """
+    path = settings.captured_work_orders_path
+    if not path.exists():
+        return 0
+    from .embeddings import load_embedder
+
+    own_store = store is None
+    store = store or ChunkStore(settings.db_path)
+    embedder = embedder or load_embedder(settings.embedder, embedder_path(settings))
+    wos = load_work_orders(path)
+    assets_path = settings.work_orders_path.parent / "assets.csv"
+    assets = load_assets(assets_path) if assets_path.exists() else {}
+    triples = [(i, wo.heading, wo.render(assets.get(wo.asset))) for i, wo in enumerate(wos)]
+    store.add_document(
+        doc_id=CAPTURED_DOC_ID,
+        source=_display_path(path),
+        title="Repairs captured through YantraProof",
+        content_sha=sha256_text(path.read_text(encoding="utf-8")),
+        chunks=triples,
+        embeddings=embedder.embed([_embed_text_work_order(h, t) for _, h, t in triples]),
+        kind="work_order",
+        chunk_keys=[wo.id for wo in wos],
+        head_embeddings=embedder.embed([_embed_head_work_order(h) for _, h, _ in triples]),
+    )
+    if own_store:
+        store.close()
+    return len(wos)

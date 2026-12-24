@@ -13,6 +13,12 @@ assets.csv            asset register (6 assets)
 spares_inventory.csv  maintenance spares with stock, minimum stock, lead time, critical flag
 work_orders.csv       ~150 closed work orders, 2024-01 to 2026-11:
                       id, date, asset, symptom, cause_found, fix, parts_used, downtime_hours, technician
+shift_logs.csv        shift notes, 1 Sep – 15 Dec 2026 (added in M2; own random seed, so the
+                      work orders above are unchanged): date, shift, asset, logged_by, note
+cause_codes.csv       cause-code taxonomy (added in M2): code, description, family
+work_order_cause_codes.csv  the cause code a maintenance lead assigned when closing each
+                      work order (added in M2; derived from the generator's fault library,
+                      no random draws): id, cause_code
 """
 
 from __future__ import annotations
@@ -380,6 +386,75 @@ FAULTS: list[Fault] = [
 
 TARGET = {"HP-02": 46, "CNC": 38, "VMC": 34, "AC-01": 32}
 
+# Cause codes, as a maintenance lead would assign them when closing a work order (failure-cause
+# coding in the style of ISO 14224). One code per fault, or one per outcome where the outcomes
+# are different root causes. Added in M2; adding them uses no random draws.
+CAUSE_CODES: dict[str, list[str]] = {
+    "hp_relief": ["HYD-RELIEF"] * 3, "hp_pump": ["HYD-PUMP"] * 2, "hp_seal": ["HYD-PSEAL"] * 2,
+    "hp_counterbalance": ["HYD-CBV"], "hp_cooler": ["HYD-COOLER", "HYD-CTWATER"], "hp_filter": ["HYD-RFILTER"],
+    "hp_cavitation": ["HYD-SUCTION", "HYD-AIRIN"], "hp_hose": ["HYD-HOSE"],
+    "hp_lightcurtain": ["SAF-LC-ALIGN", "SAF-LC-CABLE"], "hp_transducer": ["ELE-PT1"], "hp_solenoid": ["ELE-COIL"],
+    "hp_cold": ["HYD-HEATER", "OPS-WARMUP"],
+    "cnc_chuck": ["CNC-RUSEAL"] * 2, "cnc_turret": ["CNC-PROX-DIRT", "CNC-PROX-DMG"], "cnc_belt": ["CNC-BELT"] * 2,
+    "cnc_bearing": ["CNC-BEARING"], "cnc_coolant_pump": ["CNC-CPUMP-JAM", "CNC-CPUMP-MOTOR"],
+    "cnc_coolant_conc": ["CNC-COOLANT"], "cnc_lube": ["CNC-LUBEPUMP", "CNC-LUBELINE"], "cnc_follow": ["CNC-ENCCABLE"],
+    "cnc_drift": ["OPS-WARMUP"],
+    "vmc_unclamp_seal": ["VMC-UNCLAMP-SEAL"], "vmc_unclamp_air": ["AIR-SUPPLY-LOW"], "vmc_atc": ["VMC-ATC-PROX", "VMC-ATC-BRAKE"],
+    "vmc_taper": ["VMC-TAPER"], "vmc_lube": ["VMC-LUBEFILTER"], "vmc_frl": ["VMC-FRL"], "vmc_servo": ["VMC-CABFAN"],
+    "vmc_orient": ["VMC-ORIENT"],
+    "ac_fins": ["AC-COOLER-FINS"] * 2, "ac_thermo": ["AC-THERMOVALVE"], "ac_oil": ["AC-OILLEAK"], "ac_leaks": ["AIR-LEAKS"],
+    "ac_inlet": ["AC-INLETVALVE"], "ac_airfilter": ["AC-AIRFILTER"], "ac_separator": ["AC-SEPARATOR"],
+    "ac_drain": ["AC-DRAIN"], "ac_belt": ["AC-BELT"], "ac_safety_valve": ["AC-PSENSOR"],
+}
+CAUSE_DESCRIPTIONS = {
+    "HYD-RELIEF": ("Main relief valve passing oil or setting drifted", "HP"),
+    "HYD-PUMP": ("Main hydraulic pump worn", "HP"),
+    "HYD-PSEAL": ("Main cylinder piston seal bypass", "HP"),
+    "HYD-CBV": ("Counterbalance valve leaking", "HP"),
+    "HYD-COOLER": ("Oil cooler fouled on the water side", "HP"),
+    "HYD-CTWATER": ("Low cooling-water flow to the oil cooler", "HP"),
+    "HYD-RFILTER": ("Return-line filter clogged", "HP"),
+    "HYD-SUCTION": ("Low oil level or suction strainer blocked (cavitation)", "HP"),
+    "HYD-AIRIN": ("Air drawn in at the pump suction", "HP"),
+    "HYD-HOSE": ("Hydraulic hose assembly leaking", "HP"),
+    "HYD-HEATER": ("Tank heater thermostat failed (cold oil)", "HP"),
+    "SAF-LC-ALIGN": ("Light curtain dirty or misaligned", "HP"),
+    "SAF-LC-CABLE": ("Light-curtain cable damaged", "HP"),
+    "ELE-PT1": ("Pressure transducer PT-1 faulty", "HP"),
+    "ELE-COIL": ("Directional valve solenoid coil failed", "HP"),
+    "OPS-WARMUP": ("Warm-up not run before production", "ALL"),
+    "CNC-RUSEAL": ("Rotary union / rotary cylinder seals leaking", "CNC"),
+    "CNC-PROX-DIRT": ("Turret clamp switch contaminated", "CNC"),
+    "CNC-PROX-DMG": ("Turret clamp switch damaged", "CNC"),
+    "CNC-BELT": ("Spindle belts worn or slipping", "CNC"),
+    "CNC-BEARING": ("Spindle bearings worn", "CNC"),
+    "CNC-CPUMP-JAM": ("Coolant pump jammed with chips", "CNC"),
+    "CNC-CPUMP-MOTOR": ("Coolant pump motor seized", "CNC"),
+    "CNC-COOLANT": ("Coolant concentration low / bacterial growth", "CNC"),
+    "CNC-LUBEPUMP": ("Slideway lube pump not delivering", "CNC"),
+    "CNC-LUBELINE": ("Slideway lube line broken", "CNC"),
+    "CNC-ENCCABLE": ("Axis encoder cable damaged", "CNC"),
+    "VMC-UNCLAMP-SEAL": ("Tool unclamp cylinder seals leaking", "VMC"),
+    "AIR-SUPPLY-LOW": ("Plant air supply low (compressor side)", "VMC"),
+    "VMC-ATC-PROX": ("ATC cam proximity switch loose", "VMC"),
+    "VMC-ATC-BRAKE": ("ATC motor brake worn", "VMC"),
+    "VMC-TAPER": ("Spindle taper contaminated / pull studs worn", "VMC"),
+    "VMC-LUBEFILTER": ("Slideway lube filter clogged", "VMC"),
+    "VMC-FRL": ("Machine air filter-regulator blocked", "VMC"),
+    "VMC-CABFAN": ("Electrical cabinet cooling failed", "VMC"),
+    "VMC-ORIENT": ("Spindle orientation sensor out of adjustment", "VMC"),
+    "AC-COOLER-FINS": ("Compressor cooler fins clogged", "AC"),
+    "AC-THERMOVALVE": ("Compressor thermostatic valve stuck", "AC"),
+    "AC-OILLEAK": ("Compressor oil leak / low oil level", "AC"),
+    "AIR-LEAKS": ("Plant air network leaks", "AC"),
+    "AC-INLETVALVE": ("Compressor inlet valve sticking", "AC"),
+    "AC-AIRFILTER": ("Compressor air filter blocked", "AC"),
+    "AC-SEPARATOR": ("Oil separator element failed", "AC"),
+    "AC-DRAIN": ("Condensate drain stuck open", "AC"),
+    "AC-BELT": ("Compressor drive belts worn", "AC"),
+    "AC-PSENSOR": ("Compressor pressure sensor reading low", "AC"),
+}
+
 
 def _round_half(x: float) -> float:
     return round(x * 2) / 2
@@ -443,12 +518,13 @@ def generate() -> list[dict]:
             asset = rng.choice(f.assets)
             tech = _pick_tech(rng, f.group, day)
             outcome = rng.choice(f.outcomes)
+            code = CAUSE_CODES[f.key][f.outcomes.index(outcome)]
             v = _params(rng, asset)
             fix = outcome.fix.format(**v)
             if tech == SENIOR and f.tips and rng.random() < 0.7:
                 fix = f"{fix} {rng.choice(f.tips)}"
             events.append({
-                "date": day, "asset": asset, "fault": f.key,
+                "date": day, "asset": asset, "fault": f.key, "cause_code": code,
                 "symptom": rng.choice(f.symptoms).format(**v),
                 "cause_found": outcome.cause.format(**v),
                 "fix": fix,
@@ -469,7 +545,7 @@ def generate() -> list[dict]:
         if tech == SENIOR:
             fix += " Tip: always read both VMC FRL gauges first. Both low = compressor problem, not the VMC."
         events.append({
-            "date": e["date"], "asset": vmc, "fault": "vmc_unclamp_air",
+            "date": e["date"], "asset": vmc, "fault": "vmc_unclamp_air", "cause_code": "AIR-SUPPLY-LOW",
             "symptom": f"{vmc} alarm B-220 tool unclamp not confirmed",
             "cause_found": "Plant air low: 4.9 bar at the FRL gauge on both VMCs. Root cause at compressor AC-01 (see {ref}).",
             "fix": fix,
@@ -496,6 +572,53 @@ def generate() -> list[dict]:
     return events
 
 
+SHIFT_SEED = SEED + 1
+SHIFT_START, SHIFT_END = date(2026, 9, 1), date(2026, 12, 15)
+ROUTINE = {
+    "HP-02": [("T. Sawant", "Oil temp {ot} °C at end of shift, normal."), ("T. Sawant", "Light-curtain test with test rod OK."),
+              ("T. Sawant", "Oil level mid sight glass; return filter indicator green."),
+              ("D. Joshi", "Die change done; light curtain re-tested OK.")],
+    "CNC-A1": [("S. Kulkarni", "Coolant concentration {cc} %."), ("S. Kulkarni", "Warm-up program run; chuck pressure at job card value.")],
+    "CNC-A2": [("S. Kulkarni", "Coolant concentration {cc} %."), ("M. Jadhav", "Slideway lube level OK.")],
+    "VMC-B1": [("S. Kulkarni", "FRL at 6 bar, bowl drained."), ("N. Pawar", "Spindle taper cleaned at shift start.")],
+    "VMC-B2": [("S. Kulkarni", "FRL at 6 bar, bowl drained."), ("M. Jadhav", "Tool changes normal.")],
+    "AC-01": [("R. Patil", "Discharge temp {dt} °C; load/unload 6.5/7.5 bar."), ("R. Patil", "Receiver drain operating; oil level OK.")],
+}
+WINTER_NOTE = ("T. Sawant", "Oil {co} °C at shift start; warm-up cycle run before full tonnage.")
+
+
+def generate_shift_logs(work_orders: list[dict]) -> list[dict]:
+    """Routine notes for every shift, plus an early-warning note 1–3 days before each work order
+    in the period (the kind of note a good operator writes before a breakdown)."""
+    rng = random.Random(SHIFT_SEED)
+    rows: list[dict] = []
+    day = SHIFT_START
+    while day <= SHIFT_END:
+        if day.weekday() != 6:
+            for shift in ("A", "B", "C"):
+                for asset in rng.sample(sorted(ROUTINE), k=rng.randint(1, 3)):
+                    who, note = rng.choice(ROUTINE[asset])
+                    if asset == "HP-02" and shift == "A" and day.month == 12 and rng.random() < 0.5:
+                        who, note = WINTER_NOTE
+                    rows.append({"date": day, "shift": shift, "asset": asset, "logged_by": who,
+                                 "note": note.format(ot=rng.choice([46, 48, 50, 52]), cc=rng.choice([5, 6, 7]),
+                                                     dt=rng.choice([80, 83, 86]), co=rng.choice([20, 21, 23]))})
+        day += timedelta(days=1)
+    for wo in work_orders:
+        if SHIFT_START <= wo["date"] <= SHIFT_END:
+            for _ in range(rng.randint(1, 2)):
+                d = wo["date"] - timedelta(days=rng.randint(1, 3))
+                if d < SHIFT_START:
+                    continue
+                first = wo["symptom"].split()[0]
+                symptom = wo["symptom"] if (first.isupper() or any(c.isdigit() for c in first)) else wo["symptom"][0].lower() + wo["symptom"][1:]
+                who = {"HP-02": "T. Sawant", "AC-01": "R. Patil"}.get(wo["asset"], "S. Kulkarni")
+                rows.append({"date": d, "shift": rng.choice("ABC"), "asset": wo["asset"], "logged_by": who,
+                             "note": f"Seen briefly: {symptom}. Cleared on reset; monitoring."})
+    rows.sort(key=lambda r: (r["date"], "ABC".index(r["shift"]), r["asset"]))
+    return rows
+
+
 def write_all() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / "assets.csv").open("w", newline="", encoding="utf-8") as fh:
@@ -513,7 +636,22 @@ def write_all() -> None:
         w.writeheader()
         for e in events:
             w.writerow({**e, "date": e["date"].isoformat()})
-    print(f"Wrote {len(ASSETS)} assets, {len(SPARES)} spares, {len(events)} work orders to {OUT}")
+    with (OUT / "cause_codes.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["code", "description", "family"])
+        w.writerows((c, d, f) for c, (d, f) in CAUSE_DESCRIPTIONS.items())
+    with (OUT / "work_order_cause_codes.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["id", "cause_code"])
+        w.writerows((e["id"], e["cause_code"]) for e in events)
+    shift_rows = generate_shift_logs(events)
+    with (OUT / "shift_logs.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["date", "shift", "asset", "logged_by", "note"])
+        w.writeheader()
+        for r in shift_rows:
+            w.writerow({**r, "date": r["date"].isoformat()})
+    print(f"Wrote {len(ASSETS)} assets, {len(SPARES)} spares, {len(events)} work orders, "
+          f"{len(shift_rows)} shift-log notes to {OUT}")
 
 
 if __name__ == "__main__":
