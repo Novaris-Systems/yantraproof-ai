@@ -1,0 +1,325 @@
+{
+  "name": "m1-retrieval",
+  "generated_at": "2026-12-15T19:15:20+00:00",
+  "embedder": "tfidf",
+  "passed": 7,
+  "total": 10,
+  "metrics": {
+    "hit@1": 0.5,
+    "hit@3": 0.7,
+    "hit@5": 0.9,
+    "mrr": 0.645,
+    "out_of_scope_rejected": "1/2",
+    "in_ask_view": "8/10"
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "Press 2 losing pressure, oil warm. What are the likely causes?",
+      "passed": true,
+      "rank": 1,
+      "expected": "hp02-press-troubleshooting › “Pressure Loss With Rising Oil Temperature”",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "hp02-press-troubleshooting#001",
+          "citation": "KPC-MAN-HP02-T · Press 2 (HP-02) — Troubleshooting Guide › 2. Pressure Loss With Rising Oil Temperature",
+          "score": 0.621
+        },
+        {
+          "rank": 2,
+          "chunk_id": "hp02-press-troubleshooting#003",
+          "citation": "KPC-MAN-HP02-T · Press 2 (HP-02) — Troubleshooting Guide › 3. Oil Overheating Without Pressure Loss",
+          "score": 0.61
+        },
+        {
+          "rank": 3,
+          "chunk_id": "hp02-press-troubleshooting#002",
+          "citation": "KPC-MAN-HP02-T · Press 2 (HP-02) — Troubleshooting Guide › 2. Pressure Loss With Rising Oil Temperature",
+          "score": 0.587
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "What is the main relief valve setting on Press 2, and who can approve changing it?",
+      "passed": true,
+      "rank": 1,
+      "expected": "hp02-press-manual › “3.2 Pressure settings” or sop-002-breakdown-work-orders-restart › “6. Safety-Relevant Settings”",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "hp02-press-manual#003",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 3. Hydraulic System › 3.2 Pressure settings",
+          "score": 0.472
+        },
+        {
+          "rank": 2,
+          "chunk_id": "hp02-press-manual#001",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 2. Specifications",
+          "score": 0.422
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-26-0131",
+          "citation": "Work order WO-26-0131 · HP-02 · 2026-06-11",
+          "score": 0.465
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "How do I release stored energy on Press 2 before opening a hydraulic line?",
+      "passed": false,
+      "rank": null,
+      "expected": "sop-001-lockout-tagout › “5.1 Press 2”",
+      "in_ask_view": false,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "hp02-press-troubleshooting#008",
+          "citation": "KPC-MAN-HP02-T · Press 2 (HP-02) — Troubleshooting Guide › 8. External Leaks",
+          "score": 0.426
+        },
+        {
+          "rank": 2,
+          "chunk_id": "hp02-press-manual#002",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 3. Hydraulic System › 3.1 Circuit overview",
+          "score": 0.389
+        },
+        {
+          "rank": 3,
+          "chunk_id": "sop-004-preventive-maintenance#001",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 2. Press 2 (HP-02)",
+          "score": 0.355
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "Has the compressor tripped on high discharge temperature before, and what fixed it?",
+      "passed": true,
+      "rank": 2,
+      "expected": "work order on AC-01 mentioning 'discharge temp' | 'overheating' | 'high discharge'",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "ac01-compressor-manual#003",
+          "citation": "KPC-MAN-AC01 · Air Compressor AC-01 — Rotary Screw Compressor: Equipment Manual Excerpt › 4. Fault-Finding › 4.1 High discharge temperature (warning at 100 °C, trip at 110 °C)",
+          "score": 0.535
+        },
+        {
+          "rank": 2,
+          "chunk_id": "work-orders#WO-25-0047",
+          "citation": "Work order WO-25-0047 · AC-01 · 2025-03-05",
+          "score": 0.485
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-24-0196",
+          "citation": "Work order WO-24-0196 · AC-01 · 2024-10-02",
+          "score": 0.437
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "VMC-B1 alarm B-220 tool unclamp not confirmed. What should I check first?",
+      "passed": true,
+      "rank": 1,
+      "expected": "vmc-machining-centres-manual › “B-220”",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "vmc-machining-centres-manual#002",
+          "citation": "KPC-MAN-VMC · Line B Vertical Machining Centres (VMC-B1, VMC-B2): Equipment Manual Excerpt › 3. Alarms and Fault-Finding › 3.1 B-220 Tool unclamp not confirmed",
+          "score": 0.566
+        },
+        {
+          "rank": 2,
+          "chunk_id": "work-orders#WO-26-0150",
+          "citation": "Work order WO-26-0150 · VMC-B1 · 2026-06-22",
+          "score": 0.521
+        },
+        {
+          "rank": 3,
+          "chunk_id": "sop-004-preventive-maintenance#003",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 4. Line B Machining Centres (VMC-B1, VMC-B2)",
+          "score": 0.405
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "CNC-A2 shows A-205 chuck pressure low and the spindle won't start",
+      "passed": true,
+      "rank": 1,
+      "expected": "cnc-turning-centres-manual › “A-205” or work order on CNC-A1/CNC-A2 mentioning 'A-205' | 'chuck pressure'",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "cnc-turning-centres-manual#003",
+          "citation": "KPC-MAN-CNC · Line A CNC Turning Centres (CNC-A1, CNC-A2): Equipment Manual Excerpt › 3. Alarms and Fault-Finding › 3.2 A-205 Chuck pressure low",
+          "score": 0.472
+        },
+        {
+          "rank": 2,
+          "chunk_id": "work-orders#WO-26-0065",
+          "citation": "Work order WO-26-0065 · CNC-A2 · 2026-03-10",
+          "score": 0.455
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-25-0029",
+          "citation": "Work order WO-25-0029 · CNC-A2 · 2025-02-15",
+          "score": 0.45
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "Which oil grade goes in the Press 2 hydraulic tank, and how many litres?",
+      "passed": false,
+      "rank": 4,
+      "expected": "hp02-press-manual › “2. Specifications” or sop-003-hydraulic-oil-lubrication › “2. Oil Grades”",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "hp02-press-manual#006",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 5. Routine Checks by the Operator",
+          "score": 0.456
+        },
+        {
+          "rank": 2,
+          "chunk_id": "hp02-press-manual#002",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 3. Hydraulic System › 3.1 Circuit overview",
+          "score": 0.399
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-26-0043",
+          "citation": "Work order WO-26-0043 · HP-02 · 2026-02-14",
+          "score": 0.396
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "Can a technician restart the press after a repair, or who has to authorise it?",
+      "passed": true,
+      "rank": 2,
+      "expected": "sop-002-breakdown-work-orders-restart › “7. Return to Service”",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "sop-002-breakdown-work-orders-restart#008",
+          "citation": "KPC-SOP-002 · Breakdown Response, Work Orders and Return to Service › 9. Decision-Support Tools",
+          "score": 0.552
+        },
+        {
+          "rank": 2,
+          "chunk_id": "sop-002-breakdown-work-orders-restart#006",
+          "citation": "KPC-SOP-002 · Breakdown Response, Work Orders and Return to Service › 7. Return to Service (Restart Authorisation)",
+          "score": 0.541
+        },
+        {
+          "rank": 3,
+          "chunk_id": "sop-002-breakdown-work-orders-restart#001",
+          "citation": "KPC-SOP-002 · Breakdown Response, Work Orders and Return to Service › 2. Roles",
+          "score": 0.523
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "Which spares are critical, and who must approve issuing one?",
+      "passed": false,
+      "rank": 5,
+      "expected": "sop-005-spares-and-stores › “4. Critical Spares”",
+      "in_ask_view": false,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "sop-005-spares-and-stores#005",
+          "citation": "KPC-SOP-005 · Spares and Stores › 6. Stock Checks",
+          "score": 0.5
+        },
+        {
+          "rank": 2,
+          "chunk_id": "sop-005-spares-and-stores#002",
+          "citation": "KPC-SOP-005 · Spares and Stores › 3. Reserving and Issuing Spares",
+          "score": 0.474
+        },
+        {
+          "rank": 3,
+          "chunk_id": "sop-005-spares-and-stores#000",
+          "citation": "KPC-SOP-005 · Spares and Stores › 1. Scope",
+          "score": 0.45
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Ram creeping down on Press 2 when stopped at the top",
+      "passed": true,
+      "rank": 1,
+      "expected": "hp02-press-troubleshooting › “5. Ram Drift” or work order on HP-02 mentioning 'ram drift' | 'ram creep' | 'ram sinking' | 'ram drifts' | 'ram drifting'",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "hp02-press-troubleshooting#005",
+          "citation": "KPC-MAN-HP02-T · Press 2 (HP-02) — Troubleshooting Guide › 5. Ram Drift",
+          "score": 0.59
+        },
+        {
+          "rank": 2,
+          "chunk_id": "sop-004-preventive-maintenance#001",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 2. Press 2 (HP-02)",
+          "score": 0.423
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-24-0093",
+          "citation": "Work order WO-24-0093 · HP-02 · 2024-04-06",
+          "score": 0.43
+        }
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "id": "N01",
+      "question": "What is on the canteen menu on Friday?",
+      "rejected": true,
+      "top": []
+    },
+    {
+      "id": "N02",
+      "question": "What was Kaveri Precision Components' annual revenue last year?",
+      "rejected": false,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "sop-002-breakdown-work-orders-restart#000",
+          "citation": "KPC-SOP-002 · Breakdown Response, Work Orders and Return to Service › 1. Scope",
+          "score": 0.187
+        },
+        {
+          "rank": 2,
+          "chunk_id": "00-about-this-knowledge-base#001",
+          "citation": "KPC-KB-000 · About This Knowledge Base › 2. Important Notice",
+          "score": 0.153
+        }
+      ]
+    }
+  ],
+  "done": false
+}

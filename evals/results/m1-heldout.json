@@ -1,0 +1,299 @@
+{
+  "name": "m1-heldout",
+  "generated_at": "2026-12-15T19:15:21+00:00",
+  "embedder": "tfidf",
+  "passed": 10,
+  "total": 10,
+  "metrics": {
+    "hit@1": 0.6,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "mrr": 0.767,
+    "out_of_scope_rejected": "0/0",
+    "in_ask_view": "10/10"
+  },
+  "questions": [
+    {
+      "id": "H01",
+      "question": "Press 2 HMI shows 230 bar but the gauge shows 250 bar. Which one do I trust?",
+      "passed": true,
+      "rank": 1,
+      "expected": "hp02-press-manual › “3.2 Pressure settings” or work order on HP-02 mentioning 'transducer' | 'HMI'",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "hp02-press-manual#003",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 3. Hydraulic System › 3.2 Pressure settings",
+          "score": 0.404
+        },
+        {
+          "rank": 2,
+          "chunk_id": "work-orders#WO-24-0229",
+          "citation": "Work order WO-24-0229 · HP-02 · 2024-11-04",
+          "score": 0.39
+        },
+        {
+          "rank": 3,
+          "chunk_id": "hp02-press-manual#006",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 5. Routine Checks by the Operator",
+          "score": 0.379
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "question": "At what oil temperature does Press 2 trip?",
+      "passed": true,
+      "rank": 2,
+      "expected": "hp02-press-manual › “3.3 Oil temperature limits”",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "hp02-press-manual#006",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 5. Routine Checks by the Operator",
+          "score": 0.531
+        },
+        {
+          "rank": 2,
+          "chunk_id": "hp02-press-manual#004",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 3. Hydraulic System › 3.3 Oil temperature limits",
+          "score": 0.504
+        },
+        {
+          "rank": 3,
+          "chunk_id": "hp02-press-troubleshooting#007",
+          "citation": "KPC-MAN-HP02-T · Press 2 (HP-02) — Troubleshooting Guide › 7. Press Will Not Cycle",
+          "score": 0.479
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "question": "The compressor restarted by itself while I was working on it. What does the LOTO SOP say for AC-01?",
+      "passed": true,
+      "rank": 1,
+      "expected": "sop-001-lockout-tagout › “5.4 Air compressor AC-01”",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "sop-001-lockout-tagout#008",
+          "citation": "KPC-SOP-001 · Lockout–Tagout (LOTO) and Energy Isolation › 5. Asset Energy Sources and Isolation Points › 5.4 Air compressor AC-01",
+          "score": 0.604
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ac01-compressor-manual#000",
+          "citation": "KPC-MAN-AC01 · Air Compressor AC-01 — Rotary Screw Compressor: Equipment Manual Excerpt › 1. Scope",
+          "score": 0.529
+        },
+        {
+          "rank": 3,
+          "chunk_id": "sop-004-preventive-maintenance#004",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 5. Air Compressor AC-01",
+          "score": 0.377
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "question": "How often should the compressor oil separator element be changed?",
+      "passed": true,
+      "rank": 2,
+      "expected": "ac01-compressor-manual › “3. Service Intervals” or sop-004-preventive-maintenance › “5. Air Compressor AC-01”",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "ac01-compressor-manual#005",
+          "citation": "KPC-MAN-AC01 · Air Compressor AC-01 — Rotary Screw Compressor: Equipment Manual Excerpt › 4. Fault-Finding › 4.3 Oil carry-over into the air lines",
+          "score": 0.468
+        },
+        {
+          "rank": 2,
+          "chunk_id": "sop-004-preventive-maintenance#004",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 5. Air Compressor AC-01",
+          "score": 0.444
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ac01-compressor-manual#002",
+          "citation": "KPC-MAN-AC01 · Air Compressor AC-01 — Rotary Screw Compressor: Equipment Manual Excerpt › 3. Service Intervals",
+          "score": 0.457
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "question": "Line A lathe turret won't clamp after indexing",
+      "passed": true,
+      "rank": 1,
+      "expected": "cnc-turning-centres-manual › “A-310” or work order on CNC-A1/CNC-A2 mentioning 'A-310' | 'turret'",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "cnc-turning-centres-manual#004",
+          "citation": "KPC-MAN-CNC · Line A CNC Turning Centres (CNC-A1, CNC-A2): Equipment Manual Excerpt › 3. Alarms and Fault-Finding › 3.3 A-310 Turret clamp not confirmed",
+          "score": 0.353
+        },
+        {
+          "rank": 2,
+          "chunk_id": "work-orders#WO-24-0029",
+          "citation": "Work order WO-24-0029 · CNC-A1 · 2024-02-02",
+          "score": 0.296
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-26-0201",
+          "citation": "Work order WO-26-0201 · CNC-A2 · 2026-09-19",
+          "score": 0.337
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "question": "Servo overheat alarm on the VMC in summer afternoons. Has this happened before?",
+      "passed": true,
+      "rank": 3,
+      "expected": "work order on VMC-B1/VMC-B2 mentioning 'B-420' | 'servo overheat'",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "vmc-machining-centres-manual#006",
+          "citation": "KPC-MAN-VMC · Line B Vertical Machining Centres (VMC-B1, VMC-B2): Equipment Manual Excerpt › 3. Alarms and Fault-Finding › 3.5 B-420 Axis servo overheat",
+          "score": 0.462
+        },
+        {
+          "rank": 2,
+          "chunk_id": "work-orders#WO-24-0260",
+          "citation": "Work order WO-24-0260 · VMC-B2 · 2024-11-20",
+          "score": 0.353
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-24-0108",
+          "citation": "Work order WO-24-0108 · VMC-B2 · 2024-04-25",
+          "score": 0.411
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "question": "Who approves deferring a preventive maintenance task a second time?",
+      "passed": true,
+      "rank": 1,
+      "expected": "sop-004-preventive-maintenance › “6. Missed or Deferred PM”",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "sop-004-preventive-maintenance#005",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 6. Missed or Deferred PM",
+          "score": 0.379
+        },
+        {
+          "rank": 2,
+          "chunk_id": "sop-004-preventive-maintenance#000",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 1. Scope",
+          "score": 0.181
+        },
+        {
+          "rank": 3,
+          "chunk_id": "sop-004-preventive-maintenance#004",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 5. Air Compressor AC-01",
+          "score": 0.126
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "question": "Coolant smells sour on the lathe and the parts are rusting",
+      "passed": true,
+      "rank": 1,
+      "expected": "cnc-turning-centres-manual › “4. Coolant Care” or work order on CNC-A1/CNC-A2 mentioning 'coolant smell' | 'sour' | 'rust'",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "work-orders#WO-25-0013",
+          "citation": "Work order WO-25-0013 · CNC-A1 · 2025-01-28",
+          "score": 0.387
+        },
+        {
+          "rank": 2,
+          "chunk_id": "cnc-turning-centres-manual#007",
+          "citation": "KPC-MAN-CNC · Line A CNC Turning Centres (CNC-A1, CNC-A2): Equipment Manual Excerpt › 4. Coolant Care",
+          "score": 0.372
+        },
+        {
+          "rank": 3,
+          "chunk_id": "sop-004-preventive-maintenance#002",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 3. Line A Turning Centres (CNC-A1, CNC-A2)",
+          "score": 0.279
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "question": "Is it OK to bypass the light curtain to finish this shift's blanks?",
+      "passed": true,
+      "rank": 3,
+      "expected": "hp02-press-manual › “4. Safety Devices” or sop-002-breakdown-work-orders-restart › “6. Safety-Relevant Settings” or hp02-press-troubleshooting › “7. Press Will Not Cycle”",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "work-orders#WO-24-0153",
+          "citation": "Work order WO-24-0153 · HP-02 · 2024-07-10",
+          "score": 0.145
+        },
+        {
+          "rank": 2,
+          "chunk_id": "sop-005-spares-and-stores#004",
+          "citation": "KPC-SOP-005 · Spares and Stores › 5. Substitutions",
+          "score": 0.097
+        },
+        {
+          "rank": 3,
+          "chunk_id": "hp02-press-manual#005",
+          "citation": "KPC-MAN-HP02 · Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 4. Safety Devices",
+          "score": 0.107
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "question": "Water in the air lines and the receiver drain keeps blowing",
+      "passed": true,
+      "rank": 1,
+      "expected": "ac01-compressor-manual › “4.2 Low plant air pressure” or work order on AC-01 mentioning 'drain'",
+      "in_ask_view": true,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "work-orders#WO-24-0103",
+          "citation": "Work order WO-24-0103 · AC-01 · 2024-04-18",
+          "score": 0.23
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ac01-compressor-manual#005",
+          "citation": "KPC-MAN-AC01 · Air Compressor AC-01 — Rotary Screw Compressor: Equipment Manual Excerpt › 4. Fault-Finding › 4.3 Oil carry-over into the air lines",
+          "score": 0.115
+        },
+        {
+          "rank": 3,
+          "chunk_id": "sop-004-preventive-maintenance#004",
+          "citation": "KPC-SOP-004 · Preventive Maintenance Schedule › 5. Air Compressor AC-01",
+          "score": 0.076
+        }
+      ]
+    }
+  ],
+  "probes": [],
+  "done": true
+}

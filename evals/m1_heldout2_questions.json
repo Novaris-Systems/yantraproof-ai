@@ -1,0 +1,77 @@
+{
+  "_comment": "Second held-out set, written and committed on 16 Dec 2026 BEFORE the heading-field and table-row changes were implemented or run. Topics avoid both earlier sets. Four questions are answered by markdown tables (G01, G02, G03, G07) because tables were the main failure pattern. Same scoring rules as m1_retrieval_questions.json. Not part of the M1 done-when.",
+  "questions": [
+    {
+      "id": "G01",
+      "question": "What chuck clamping pressure range is allowed on the Line A lathes?",
+      "expected": [
+        {"doc": "cnc-turning-centres-manual", "heading_contains": "2. Specifications"}
+      ]
+    },
+    {
+      "id": "G02",
+      "question": "What is the free air delivery of the compressor?",
+      "expected": [
+        {"doc": "ac01-compressor-manual", "heading_contains": "2. Specifications"}
+      ]
+    },
+    {
+      "id": "G03",
+      "question": "What cleanliness code should the press hydraulic oil meet, and when must the oil be changed?",
+      "expected": [
+        {"doc": "sop-003-hydraulic-oil-lubrication", "heading_contains": "4. Sampling and Condition Limits"}
+      ]
+    },
+    {
+      "id": "G04",
+      "question": "A night-shift technician left his padlock on Press 2 and has gone home. Can the lead cut it off?",
+      "expected": [
+        {"doc": "sop-001-lockout-tagout", "heading_contains": "7. Removing Another Person's Lock"}
+      ]
+    },
+    {
+      "id": "G05",
+      "question": "Pump whining and the oil looks foamy on the press",
+      "expected": [
+        {"doc": "hp02-press-troubleshooting", "heading_contains": "6. Noisy Pump"},
+        {"work_orders": {"assets": ["HP-02"], "any_of": ["whining", "foamy", "cavitat"]}}
+      ]
+    },
+    {
+      "id": "G06",
+      "question": "Tool changer arm stopped halfway on the VMC",
+      "expected": [
+        {"doc": "vmc-machining-centres-manual", "heading_contains": "B-230"},
+        {"work_orders": {"assets": ["VMC-B1", "VMC-B2"], "any_of": ["B-230", "ATC arm"]}}
+      ]
+    },
+    {
+      "id": "G07",
+      "question": "What daily checks are done on the compressor?",
+      "expected": [
+        {"doc": "sop-004-preventive-maintenance", "heading_contains": "5. Air Compressor AC-01"}
+      ]
+    },
+    {
+      "id": "G08",
+      "question": "Can we fit a different relief valve if the listed one is out of stock?",
+      "expected": [
+        {"doc": "sop-005-spares-and-stores", "heading_contains": "5. Substitutions"}
+      ]
+    },
+    {
+      "id": "G09",
+      "question": "Oil spilled under the lathe. How do we clean it up and dispose of it?",
+      "expected": [
+        {"doc": "sop-003-hydraulic-oil-lubrication", "heading_contains": "7. Spills and Disposal"}
+      ]
+    },
+    {
+      "id": "G10",
+      "question": "Has Press 2 had a light curtain fault after a die change before?",
+      "expected": [
+        {"work_orders": {"assets": ["HP-02"], "any_of": ["light curtain", "light-curtain"]}}
+      ]
+    }
+  ]
+}

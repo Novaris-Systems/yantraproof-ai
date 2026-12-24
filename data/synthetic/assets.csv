@@ -1,0 +1,7 @@
+asset_id,floor_name,description,area,criticality
+HP-02,Press 2,250-tonne four-column hydraulic press,Press shop,A
+CNC-A1,Line A lathe 1,"2-axis CNC turning centre, 8-inch hydraulic chuck",Machining Line A,B
+CNC-A2,Line A lathe 2,"2-axis CNC turning centre, 8-inch hydraulic chuck",Machining Line A,B
+VMC-B1,Line B VMC 1,"3-axis vertical machining centre, BT40, 24-tool ATC",Machining Line B,B
+VMC-B2,Line B VMC 2,"3-axis vertical machining centre, BT40, 24-tool ATC",Machining Line B,B
+AC-01,Compressor,"37 kW oil-injected rotary screw air compressor, 2,000 L receiver",Utilities,A

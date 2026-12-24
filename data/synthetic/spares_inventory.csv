@@ -1,0 +1,40 @@
+part_no,description,used_on,on_hand,min_stock,unit,location,lead_time_days,critical
+KPC-HV-0270,"Main relief valve cartridge, 270 bar",HP-02,1,1,ea,Stores R2-A1,28,Y
+KPC-HV-0310,Counterbalance valve cartridge,HP-02,1,1,ea,Stores R2-A1,21,N
+KPC-HS-0250,Main cylinder piston seal kit,HP-02,1,1,kit,Stores R2-A2,35,Y
+KPC-HS-0251,Main cylinder rod seal kit,HP-02,2,1,kit,Stores R2-A2,35,N
+KPC-HP-0045,"Axial piston pump, exchange unit",HP-02,0,1,ea,Stores R1 (floor),42,Y
+KPC-HF-0010,"Return-line filter element, 10 µm",HP-02,4,2,ea,Stores R2-B1,7,N
+KPC-HF-0006,"Pressure-line filter element, 6 µm",HP-02,2,1,ea,Stores R2-B1,7,N
+KPC-HF-0125,"Suction strainer, 125 µm",HP-02,1,1,ea,Stores R2-B1,10,N
+KPC-HC-0012,Plate cooler gasket set,HP-02,1,1,set,Stores R2-B2,21,N
+KPC-HE-0400,"Pressure transducer PT-1, 0–400 bar",HP-02,1,1,ea,Stores E1,14,N
+KPC-HE-0024,"Solenoid coil, 24 V DC",HP-02,3,2,ea,Stores E1,7,N
+KPC-HE-0031,Tank heater thermostat,HP-02,1,1,ea,Stores E1,10,N
+KPC-HE-0520,Light-curtain connection cable set,HP-02,1,1,set,Stores E1,14,N
+KPC-HH-0034,"Hydraulic hose assembly, pressure line",HP-02,2,1,ea,Stores R2-C1,5,N
+KPC-OIL-046,Hydraulic oil ISO VG 46 (HLP 46),HP-02,420,210,L,Oil store,5,N
+KPC-OIL-032,Hydraulic oil ISO VG 32,CNC-A1;CNC-A2,80,40,L,Oil store,5,N
+KPC-OIL-068,Slideway oil ISO VG 68,CNC-A1;CNC-A2;VMC-B1;VMC-B2,40,20,L,Oil store,5,N
+KPC-OIL-SC1,Synthetic rotary-screw compressor oil,AC-01,20,18,L,Oil store,10,N
+KPC-CB-0060,Spindle belt set (3 matched),CNC-A1;CNC-A2,2,1,set,Stores R3-A1,7,N
+KPC-CB-0710,Spindle bearing set,CNC-A1;CNC-A2,1,1,set,Stores R3-A1,45,Y
+KPC-CS-0110,Rotary cylinder / rotary union seal kit,CNC-A1;CNC-A2,2,1,kit,Stores R3-A2,14,N
+KPC-CE-0205,Turret clamp proximity switch,CNC-A1;CNC-A2,3,2,ea,Stores E2,7,N
+KPC-CE-0330,Axis encoder cable set,CNC-A1;CNC-A2,1,1,set,Stores E2,21,N
+KPC-CP-0150,Coolant pump,CNC-A1;CNC-A2,1,1,ea,Stores R3-B1,10,N
+KPC-CL-0080,Slideway lube pump,CNC-A1;CNC-A2,1,1,ea,Stores R3-B1,14,N
+KPC-CL-0081,Inline lube filter,VMC-B1;VMC-B2,4,2,ea,Stores R3-B2,7,N
+KPC-VS-0090,Unclamp cylinder seal kit,VMC-B1;VMC-B2,2,1,kit,Stores R3-C1,14,N
+KPC-VE-0140,ATC motor brake,VMC-B1;VMC-B2,1,1,ea,Stores E2,21,N
+KPC-VE-0055,Electrical cabinet fan,VMC-B1;VMC-B2,2,1,ea,Stores E2,7,N
+KPC-VT-0040,BT40 pull stud,VMC-B1;VMC-B2,24,12,ea,Stores R3-C2,10,N
+KPC-VA-0020,FRL filter element,VMC-B1;VMC-B2,4,2,ea,Stores R3-C2,5,N
+KPC-AF-0030,Compressor air filter element,AC-01,2,1,ea,Stores R4-A1,7,N
+KPC-AF-0040,Compressor oil filter,AC-01,2,1,ea,Stores R4-A1,7,N
+KPC-AF-0050,Oil separator element,AC-01,1,1,ea,Stores R4-A1,21,Y
+KPC-AV-0110,Thermostatic valve element,AC-01,1,1,ea,Stores R4-A2,21,Y
+KPC-AV-0120,Inlet valve service kit,AC-01,1,1,kit,Stores R4-A2,14,N
+KPC-AV-0130,Condensate drain valve,AC-01,1,1,ea,Stores R4-A2,7,N
+KPC-AH-0022,Oil cooler hose,AC-01,2,1,ea,Stores R4-B1,7,N
+KPC-AB-0015,Drive belt set (2),AC-01,1,1,set,Stores R4-B1,7,N

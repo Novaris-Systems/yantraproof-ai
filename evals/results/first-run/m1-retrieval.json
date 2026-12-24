@@ -1,0 +1,313 @@
+{
+  "generated_at": "2026-12-11T20:29:31+00:00",
+  "embedder": "tfidf",
+  "passed": 5,
+  "total": 10,
+  "metrics": {
+    "hit@1": 0.2,
+    "hit@3": 0.5,
+    "hit@5": 0.8,
+    "mrr": 0.403,
+    "out_of_scope_rejected": "1/2"
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "Press 2 losing pressure, oil warm. What are the likely causes?",
+      "passed": false,
+      "rank": null,
+      "expected": "hp02-press-troubleshooting › “Pressure Loss With Rising Oil Temperature”",
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "sop-002-breakdown-work-orders-restart#003",
+          "citation": "Breakdown Response, Work Orders and Return to Service › 3. Reporting a Breakdown",
+          "score": 0.631
+        },
+        {
+          "rank": 2,
+          "chunk_id": "work-orders#WO-25-0166",
+          "citation": "Work order WO-25-0166 · HP-02 · 2025-07-01",
+          "score": 0.585
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-25-0108",
+          "citation": "Work order WO-25-0108 · HP-02 · 2025-04-08",
+          "score": 0.585
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "What is the main relief valve setting on Press 2, and who can approve changing it?",
+      "passed": true,
+      "rank": 2,
+      "expected": "hp02-press-manual › “3.2 Pressure settings” or sop-002-breakdown-work-orders-restart › “6. Safety-Relevant Settings”",
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "work-orders#WO-26-0131",
+          "citation": "Work order WO-26-0131 · HP-02 · 2026-06-11",
+          "score": 0.531
+        },
+        {
+          "rank": 2,
+          "chunk_id": "hp02-press-manual#004",
+          "citation": "Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 3. Hydraulic System › 3.2 Pressure settings",
+          "score": 0.496
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-25-0166",
+          "citation": "Work order WO-25-0166 · HP-02 · 2025-07-01",
+          "score": 0.475
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "How do I release stored energy on Press 2 before opening a hydraulic line?",
+      "passed": true,
+      "rank": 2,
+      "expected": "sop-001-lockout-tagout › “5.1 Press 2”",
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "hp02-press-troubleshooting#009",
+          "citation": "Press 2 (HP-02) — Troubleshooting Guide › 8. External Leaks",
+          "score": 0.42
+        },
+        {
+          "rank": 2,
+          "chunk_id": "sop-001-lockout-tagout#006",
+          "citation": "Lockout–Tagout (LOTO) and Energy Isolation › 5. Asset Energy Sources and Isolation Points › 5.1 Press 2 (HP-02)",
+          "score": 0.382
+        },
+        {
+          "rank": 3,
+          "chunk_id": "hp02-press-manual#000",
+          "citation": "Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › (introduction)",
+          "score": 0.377
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "Has the compressor tripped on high discharge temperature before, and what fixed it?",
+      "passed": true,
+      "rank": 1,
+      "expected": "work order on AC-01 mentioning 'discharge temp' | 'overheating' | 'high discharge'",
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "work-orders#WO-25-0047",
+          "citation": "Work order WO-25-0047 · AC-01 · 2025-03-05",
+          "score": 0.603
+        },
+        {
+          "rank": 2,
+          "chunk_id": "work-orders#WO-24-0081",
+          "citation": "Work order WO-24-0081 · AC-01 · 2024-03-27",
+          "score": 0.593
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-24-0196",
+          "citation": "Work order WO-24-0196 · AC-01 · 2024-10-02",
+          "score": 0.524
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "VMC-B1 alarm B-220 tool unclamp not confirmed. What should I check first?",
+      "passed": false,
+      "rank": 5,
+      "expected": "vmc-machining-centres-manual › “B-220”",
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "work-orders#WO-26-0150",
+          "citation": "Work order WO-26-0150 · VMC-B1 · 2026-06-22",
+          "score": 0.57
+        },
+        {
+          "rank": 2,
+          "chunk_id": "work-orders#WO-24-0277",
+          "citation": "Work order WO-24-0277 · VMC-B1 · 2024-12-11",
+          "score": 0.57
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-24-0226",
+          "citation": "Work order WO-24-0226 · VMC-B2 · 2024-10-26",
+          "score": 0.47
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "CNC-A2 shows A-205 chuck pressure low and the spindle won't start",
+      "passed": true,
+      "rank": 3,
+      "expected": "cnc-turning-centres-manual › “A-205” or work order on CNC-A1/CNC-A2 mentioning 'A-205' | 'chuck pressure'",
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "work-orders#WO-26-0065",
+          "citation": "Work order WO-26-0065 · CNC-A2 · 2026-03-10",
+          "score": 0.44
+        },
+        {
+          "rank": 2,
+          "chunk_id": "work-orders#WO-25-0045",
+          "citation": "Work order WO-25-0045 · CNC-A2 · 2025-02-25",
+          "score": 0.436
+        },
+        {
+          "rank": 3,
+          "chunk_id": "work-orders#WO-26-0236",
+          "citation": "Work order WO-26-0236 · CNC-A2 · 2026-11-07",
+          "score": 0.428
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "Which oil grade goes in the Press 2 hydraulic tank, and how many litres?",
+      "passed": false,
+      "rank": null,
+      "expected": "hp02-press-manual › “2. Specifications” or sop-003-hydraulic-oil-lubrication › “2. Oil Grades”",
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "hp02-press-manual#000",
+          "citation": "Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › (introduction)",
+          "score": 0.545
+        },
+        {
+          "rank": 2,
+          "chunk_id": "hp02-press-troubleshooting#000",
+          "citation": "Press 2 (HP-02) — Troubleshooting Guide › (introduction)",
+          "score": 0.499
+        },
+        {
+          "rank": 3,
+          "chunk_id": "hp02-press-manual#007",
+          "citation": "Press 2 (HP-02) — 250-Tonne Hydraulic Press: Equipment Manual Excerpt › 5. Routine Checks by the Operator",
+          "score": 0.419
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "Can a technician restart the press after a repair, or who has to authorise it?",
+      "passed": false,
+      "rank": 4,
+      "expected": "sop-002-breakdown-work-orders-restart › “7. Return to Service”",
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "sop-002-breakdown-work-orders-restart#000",
+          "citation": "Breakdown Response, Work Orders and Return to Service › (introduction)",
+          "score": 0.532
+        },
+        {
+          "rank": 2,
+          "chunk_id": "sop-002-breakdown-work-orders-restart#009",
+          "citation": "Breakdown Response, Work Orders and Return to Service › 9. Decision-Support Tools",
+          "score": 0.496
+        },
+        {
+          "rank": 3,
+          "chunk_id": "sop-002-breakdown-work-orders-restart#002",
+          "citation": "Breakdown Response, Work Orders and Return to Service › 2. Roles",
+          "score": 0.404
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "Which spares are critical, and who must approve issuing one?",
+      "passed": false,
+      "rank": 4,
+      "expected": "sop-005-spares-and-stores › “4. Critical Spares”",
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "sop-005-spares-and-stores#006",
+          "citation": "Spares and Stores › 6. Stock Checks",
+          "score": 0.503
+        },
+        {
+          "rank": 2,
+          "chunk_id": "sop-005-spares-and-stores#000",
+          "citation": "Spares and Stores › (introduction)",
+          "score": 0.413
+        },
+        {
+          "rank": 3,
+          "chunk_id": "sop-005-spares-and-stores#001",
+          "citation": "Spares and Stores › 1. Scope",
+          "score": 0.364
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Ram creeping down on Press 2 when stopped at the top",
+      "passed": true,
+      "rank": 1,
+      "expected": "hp02-press-troubleshooting › “5. Ram Drift” or work order on HP-02 mentioning 'ram drift' | 'ram creep' | 'ram sinking' | 'ram drifts' | 'ram drifting'",
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "work-orders#WO-24-0093",
+          "citation": "Work order WO-24-0093 · HP-02 · 2024-04-06",
+          "score": 0.467
+        },
+        {
+          "rank": 2,
+          "chunk_id": "work-orders#WO-26-0261",
+          "citation": "Work order WO-26-0261 · HP-02 · 2026-11-18",
+          "score": 0.466
+        },
+        {
+          "rank": 3,
+          "chunk_id": "hp02-press-troubleshooting#006",
+          "citation": "Press 2 (HP-02) — Troubleshooting Guide › 5. Ram Drift",
+          "score": 0.436
+        }
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "id": "N01",
+      "question": "What is on the canteen menu on Friday?",
+      "rejected": true,
+      "top": []
+    },
+    {
+      "id": "N02",
+      "question": "What was Kaveri Precision Components' annual revenue last year?",
+      "rejected": false,
+      "top": [
+        {
+          "rank": 1,
+          "chunk_id": "sop-002-breakdown-work-orders-restart#001",
+          "citation": "Breakdown Response, Work Orders and Return to Service › 1. Scope",
+          "score": 0.258
+        },
+        {
+          "rank": 2,
+          "chunk_id": "00-about-this-knowledge-base#002",
+          "citation": "About This Knowledge Base › 2. Important Notice",
+          "score": 0.219
+        }
+      ]
+    }
+  ],
+  "done": false
+}
